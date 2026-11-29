@@ -110,9 +110,11 @@ for(const sitemapFile of sitemapFiles){
   }
 }
 
+const sharedHead=read('_includes/head-custom.html');
 for(const relative of htmlFiles){
   const source=read(relative);
-  const yandexNoindex=[...source.matchAll(/<meta\b(?=[^>]*\bname=["']yandex["'])(?=[^>]*\bcontent=["']noindex["'])[^>]*>/gi)];
+  const sourceWithSharedHead=source.replaceAll('{% include head-custom.html %}', sharedHead);
+  const yandexNoindex=[...sourceWithSharedHead.matchAll(/<meta\b(?=[^>]*\bname=["']yandex["'])(?=[^>]*\bcontent=["']noindex["'])[^>]*>/gi)];
   assert.equal(yandexNoindex.length,1,`${relative}: exactly one Yandex-only noindex directive required`);
   // Evidence pages outside the main sitemap also need an HTTPS canonical.
   const excluded=['robots','googlebot'].some(agent=>indexingDirectives(source,agent).some(value=>['noindex','none'].includes(value)));
