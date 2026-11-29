@@ -8,6 +8,8 @@ ORIGIN='https://bhoctherapeutics.com'
 BASELINE=ROOT/'bhoc/knowledge-map-baseline.json'
 COPY_EDITS=ROOT/'scripts/approved_framework_copy.json'
 APPROVED_COPY=json.loads(COPY_EDITS.read_text()) if COPY_EDITS.exists() else {}
+SHARED_HEAD_INCLUDE='{% include head-custom.html %}'
+SHARED_HEAD=(ROOT/'_includes/head-custom.html').read_text()
 
 def normalized(parts):return ' '.join(' '.join(x.strip() for x in parts if x.strip()).split())
 def approved_text(value):
@@ -64,22 +66,24 @@ def check():
         p=Page(source);pages[rel]=p
         approved=APPROVED_COPY.get(rel,[])
         visible=normalized(p.paragraphs+p.headings)
+        main=normalized(p.main)
         for index,(before,after) in enumerate(approved):
-            present=after in source or after in visible
+            present=after in source or after in visible or after in main
             superseded=any(after in later_before and (later_after in source or later_after in visible)
                            for later_before,later_after in approved[index+1:])
             assert present or superseded,(rel,'approved copy change missing',after)
         assert p.h1count==1,(rel,'H1 count',p.h1count)
         assert p.canonical==[record['canonical']],(rel,'canonical changed')
         assert len(p.ids)==len(set(p.ids)),(rel,'duplicate fragment IDs')
-        actual=hashlib.sha256(original_wording(rel,normalized(p.main)).encode()).hexdigest()
+        actual=hashlib.sha256(original_wording(rel,main).encode()).hexdigest()
         assert actual==record['textSha256'],(rel,'approved main text changed')
         allparas.extend(original_wording(rel,para) for para in p.paragraphs)
         headings.extend(original_wording(rel,heading) for heading in p.headings)
         links.update(urljoin(ORIGIN+'/'+rel,a) for a in p.links)
         tokens=set(','.join(p.meta.get('robots',[])).lower().split(','))
         assert 'index' in tokens and not tokens.intersection({'noindex','nofollow','none'}),(rel,'global indexing blocked')
-        assert p.meta.get('yandex')==['noindex'],(rel,'Yandex-only policy changed')
+        yandex=p.meta.get('yandex', []) + Page(SHARED_HEAD).meta.get('yandex', []) * source.count(SHARED_HEAD_INCLUDE)
+        assert yandex==['noindex'],(rel,'Yandex-only policy changed')
     missing=[t for t in b['sourceParagraphs']+b.get('archivedParagraphs',[]) if t not in allparas]
     assert not missing,('original prose missing',missing)
     assert all(t in headings for t in b.get('sourceHeadings',[])), 'Original chapter heading missing'
@@ -95,10 +99,17 @@ def check():
     assert 'blood-group-systems' in rbc.ids,'RBC blood-group section missing'
     terms=pages['bhoc/terminology/index.html']
     assert 'In recent years' in normalized(terms.main),'Approved recent-years wording lost'
-    assert 'In development' in normalized(terms.main),'Class-effect placeholder missing'
     assert not (ROOT/'bhoc/artificial-blood-blood-substitute/index.html').exists(),'Closed standalone draft exposed'
-    for p in pages.values():
-        assert not any('class-effect-review/' in href for href in p.links),'Unpublished class-effect article exposed'
+    class_effect_route='/bhoc/class-effect-review/'
+    assert class_effect_route in home.links and class_effect_route in terms.links, 'Chapter 04 must be reachable from the map and terminology'
+    assert all(class_effect_route in page.links for page in pages.values()), 'Chapter 04 missing from chapter navigation'
+    chapter_source=(ROOT/'bhoc/class-effect-review/index.html').read_text()
+    chapter=Page(chapter_source)
+    assert chapter.h1count==1 and len(chapter.ids)==len(set(chapter.ids)), 'Chapter 04 headings or anchors invalid'
+    assert chapter.canonical==[ORIGIN+class_effect_route], 'Chapter 04 canonical mismatch'
+    assert '<loc>'+chapter.canonical[0]+'</loc>' in sitemap, 'Chapter 04 missing from sitemap'
+    assert 'Archil Jaliashvili, author' in normalized(chapter.main), 'Chapter 04 quote attribution missing'
+    assert not any(re.search(r'18443023|PMC10802128|jrv80007|182554|182565',link) for link in chapter.links), 'Natanson references must remain unlinked'
     print(f'PASS: {len(pages)} knowledge-map pages, {len(b["sourceParagraphs"])} original paragraphs, {len(b.get("archivedParagraphs",[]))} restored approved paragraphs; existing IDs/URLs and blood-group source preserved.')
 
 if __name__=='__main__':check()
