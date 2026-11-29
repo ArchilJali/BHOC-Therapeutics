@@ -20,13 +20,23 @@ def metadata(raw):
  s=BeautifulSoup(raw,'html.parser')
  return {'title':s.title.get_text() if s.title else '', 'meta':sorted((m.get('name',''),m.get('property',''),m.get('content','')) for m in s.select('head meta')),'canonical':[m.get('href') for m in s.select('head link[rel=canonical]')]}
 
+def release_source(relative):
+ raw=(ROOT/relative).read_text()
+ if '{% include head-custom.html %}' in raw:
+  shared=(ROOT/'_includes/head-custom.html').read_text()
+  yandex=BeautifulSoup(shared,'html.parser').find('meta',attrs={'name':'yandex'})
+  assert yandex is not None, 'Shared head is missing the Yandex directive'
+  raw=raw.replace('{% include head-custom.html %}',str(yandex))
+ return raw
+
 def ready():
  status,body,_=get(ORIGIN+'/bhoc/?release='+report['commit'][:12])
- local=(ROOT/'bhoc/index.html').read_text()
+ local=release_source('bhoc/index.html')
  return (
   status==200
   and 'data-bhoc-knowledge-map="published"' in body
   and '/bhoc/red-blood-cell/' in body
+  and ('/bhoc/class-effect-review/' not in local or '/bhoc/class-effect-review/' in body)
   and metadata(body)==metadata(local)
  )
 try:
@@ -41,7 +51,7 @@ try:
  for rel in baseline['pages']:
   route='/'+rel.removesuffix('index.html')
   status,body,final=get(ORIGIN+route+'?release='+report['commit'][:12])
-  local=(ROOT/rel).read_text()
+  local=release_source(rel)
   assert status==200,(route,status)
   assert metadata(body)==metadata(local),(route,'public metadata does not match release')
   s=BeautifulSoup(body,'html.parser');expected=BeautifulSoup(local,'html.parser')
@@ -100,6 +110,19 @@ try:
      destination=footer.get_attribute('href');footer.click();page.wait_for_url('**'+destination)
      assert urlsplit(page.url).path=='/bhoc/'
     report['browser'].append({'route':route,'width':width,'status':200,'breadcrumbs':True,'returnClick':slug!='home','noOverflow':True})
+   chapter04='/bhoc/class-effect-review/'
+   if chapter04 in release_source('bhoc/index.html'):
+    for route in ('/bhoc/', '/news/', '/news/knowledge-updates/'):
+     expected=ORIGIN+route+'?release='+report['commit'][:12]
+     assert page.goto(expected,wait_until='domcontentloaded').status==200,(route,width)
+     link=page.locator(f'main a[href="{chapter04}"]').first
+     assert link.is_visible(),(route,'missing Chapter 04 link')
+    page.goto(ORIGIN+'/news/?release='+report['commit'][:12],wait_until='domcontentloaded')
+    page.locator(f'main a[href="{chapter04}"]').first.click()
+    page.wait_for_url('**'+chapter04)
+    assert page.locator('h1').count()==1 and page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), (chapter04,width,'layout')
+    assert 'Archil Jaliashvili, author' in page.locator('main figcaption').first.inner_text()
+    report['browser'].append({'route':chapter04,'width':width,'status':200,'newsClick':True,'noOverflow':True})
    page.goto(ORIGIN+'/bhoc/');page.screenshot(path=str(OUT/f'live-overview-{width}.png'));page.screenshot(path=str(OUT/f'live-overview-{width}-full.png'),full_page=True)
    page.locator('#erythrocyte-system').click();page.wait_for_url('**/bhoc/red-blood-cell/')
    page.locator('#blood-group-systems').scroll_into_view_if_needed();page.screenshot(path=str(OUT/f'live-rbc-blood-groups-{width}.png'))

@@ -4,7 +4,9 @@ import {fileURLToPath} from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const navigationTag = '<link rel="stylesheet" href="/bhoc/navigation.css?v=20260917-nav1">\n<script src="/navigation-context.js?v=20260922-brand5" defer></script>';
-const analyticsTag = '<script src="https://analytics.ahrefs.com/analytics.js" data-key="9SwV8W7kv8qdGkrTrb3arQ" async></script>';
+const sharedHead = await fs.readFile(path.join(root, '_includes', 'head-custom.html'), 'utf8');
+const analyticsTag = sharedHead.match(/<script\b[^>]*src="https:\/\/analytics\.ahrefs\.com\/analytics\.js"[^>]*><\/script>/)?.[0];
+if (!analyticsTag) throw new Error('Shared head is missing the Ahrefs script.');
 const ga4Tag = '<script src="/assets/ga4.js?v=20260927" defer></script>';
 const skipDirs = new Set(['.git', '.github', 'node_modules', 'assets', 'scripts', 'seo']);
 const skipFiles = new Set(['preview-2026.html']);
@@ -33,14 +35,16 @@ for (const file of htmlFiles) {
 
   // Track real public pages, but keep private/visual preview routes out of analytics.
   const trackAnalytics = !rel.startsWith('preview/') && rel !== 'preview-2026.html';
-  if (trackAnalytics && !next.includes('analytics.ahrefs.com/analytics.js')) {
+  if (next.includes('{% include head-custom.html %}')) {
+    next = next.replaceAll(analyticsTag, '').replaceAll(ga4Tag, '');
+  } else if (trackAnalytics && !next.includes('analytics.ahrefs.com/analytics.js')) {
     if (!/<\/head>/i.test(next)) {
       console.log(`${rel}: skipped analytics, no </head>`);
     } else {
       next = next.replace(/<\/head>/i, `${analyticsTag}\n</head>`);
     }
   }
-  if (trackAnalytics && !next.includes('/assets/ga4.js')) {
+  if (trackAnalytics && !next.includes('{% include head-custom.html %}') && !next.includes('/assets/ga4.js')) {
     if (/<\/head>/i.test(next)) next = next.replace(/<\/head>/i, `${ga4Tag}\n</head>`);
   }
 
