@@ -103,7 +103,9 @@ def check():
     assert not (ROOT/'bhoc/artificial-blood-blood-substitute/index.html').exists(),'Closed standalone draft exposed'
     for p in pages.values():
         assert not any('class-effect-review/' in href for href in p.links),'Unpublished class-effect article exposed'
-    assert not (ROOT/'bhoc/class-effect-review/index.html').exists(), 'Unpublished Chapter 04 route still exists'
+    chapter=Page((ROOT/'bhoc/class-effect-review/index.html').read_text())
+    assert chapter.h1count==1 and normalized(chapter.main)=='Chapter 04 In development Back to the BHOC overview', 'Unpublished Chapter 04 must show its status only'
+    assert chapter.meta.get('robots')==['noindex,nofollow'], 'Unpublished Chapter 04 must be excluded from search'
     assert '/bhoc/class-effect-review/' not in sitemap, 'Unpublished Chapter 04 remains in sitemap'
     print(f'PASS: {len(pages)} knowledge-map pages, {len(b["sourceParagraphs"])} original paragraphs, {len(b.get("archivedParagraphs",[]))} restored approved paragraphs; existing IDs/URLs and blood-group source preserved.')
 
