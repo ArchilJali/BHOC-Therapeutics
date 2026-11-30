@@ -31,7 +31,7 @@ with sync_playwright() as p:
             if slug=='home':
                 assert page.locator('.topic-code').count()==14
                 assert page.locator('.science-link').count()==4
-                assert page.locator('#class-effect-review a[href="/bhoc/class-effect-review/"]').count()==2
+                assert page.locator('#class-effect-review a[href="/bhoc/class-effect-review/"]').count()==0
                 assert page.locator('#erythrocyte-system').get_attribute('href')=='/bhoc/red-blood-cell/'
                 page.screenshot(path=str(OUT/f'overview-{width}.png'))
                 page.screenshot(path=str(OUT/f'overview-{width}-full.png'),full_page=True)
