@@ -2,12 +2,13 @@
 from pathlib import Path
 from urllib.parse import urljoin,urlsplit,unquote
 from concurrent.futures import ThreadPoolExecutor
-import hashlib,json,subprocess,time,urllib.request,re
+import hashlib,json,subprocess,time,urllib.error,urllib.request,re
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2]
 ORIGIN='https://bhoctherapeutics.com'
 BASE='f6cb0101410c4196a2651952bfce946e1082558b'
+CHAPTER_04='/bhoc/class-effect-review/'
 OUT=ROOT/'knowledge-map-live-results';OUT.mkdir(exist_ok=True)
 baseline=json.loads((ROOT/'bhoc/knowledge-map-baseline.json').read_text())
 report={'origin':ORIGIN,'verifiedAtUTC':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'publicPages':[],'oldRoutes':[],'internalCrossSiteLinks':[],'browser':[],'errors':[]}
@@ -36,7 +37,8 @@ def ready():
   status==200
   and 'data-bhoc-knowledge-map="published"' in body
   and '/bhoc/red-blood-cell/' in body
-  and ('/bhoc/class-effect-review/' not in local or '/bhoc/class-effect-review/' in body)
+  and CHAPTER_04 not in body
+  and '04</span><span class="topic-status">In development</span>' in body
   and metadata(body)==metadata(local)
  )
 try:
@@ -78,6 +80,16 @@ try:
  assert all('<loc>'+url+'</loc>' in sitemap for url in oldurls if url not in retired),'Old sitemap entry lost on public site'
  assert all('<loc>'+url+'</loc>' not in sitemap for url in retired),'Retired profile remains in public sitemap'
  assert all('<loc>'+item['canonical']+'</loc>' in sitemap for item in baseline['pages'].values()),'New chapter absent from public sitemap'
+ assert ORIGIN+CHAPTER_04 not in sitemap, 'Draft Chapter 04 remains in the public sitemap'
+ try:
+  get(ORIGIN+CHAPTER_04+'?release='+report['commit'][:12])
+ except urllib.error.HTTPError as error:
+  assert error.code in (404,410), (CHAPTER_04,error.code)
+ else:
+  raise AssertionError('Draft Chapter 04 is still publicly accessible')
+ for route in ('/bhoc/', '/news/', '/news/knowledge-updates/'):
+  status,body,_=get(ORIGIN+route+'?release='+report['commit'][:12])
+  assert status==200 and CHAPTER_04 not in body, (route,'draft Chapter 04 announced')
  for fragment in baseline['originalHubIds']:assert public['/bhoc/'].find(id=fragment),('Old public anchor lost',fragment)
  oldhistory=BeautifulSoup(subprocess.check_output(['git','show',BASE+':bhoc/historical-evolution/index.html'],cwd=ROOT,text=True),'html.parser')
  assert {e['id'] for e in oldhistory.select('[id]')}.issubset({e['id'] for e in public['/bhoc/historical-evolution/'].select('[id]')}),'Old historical anchor missing on public site'
@@ -110,19 +122,6 @@ try:
      destination=footer.get_attribute('href');footer.click();page.wait_for_url('**'+destination)
      assert urlsplit(page.url).path=='/bhoc/'
     report['browser'].append({'route':route,'width':width,'status':200,'breadcrumbs':True,'returnClick':slug!='home','noOverflow':True})
-   chapter04='/bhoc/class-effect-review/'
-   if chapter04 in release_source('bhoc/index.html'):
-    for route in ('/bhoc/', '/news/', '/news/knowledge-updates/'):
-     expected=ORIGIN+route+'?release='+report['commit'][:12]
-     assert page.goto(expected,wait_until='domcontentloaded').status==200,(route,width)
-     link=page.locator(f'main a[href="{chapter04}"]').first
-     assert link.is_visible(),(route,'missing Chapter 04 link')
-    page.goto(ORIGIN+'/news/?release='+report['commit'][:12],wait_until='domcontentloaded')
-    page.locator(f'main a[href="{chapter04}"]').first.click()
-    page.wait_for_url('**'+chapter04)
-    assert page.locator('h1').count()==1 and page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), (chapter04,width,'layout')
-    assert 'Archil Jaliashvili, author' in page.locator('main figcaption').first.inner_text()
-    report['browser'].append({'route':chapter04,'width':width,'status':200,'newsClick':True,'noOverflow':True})
    page.goto(ORIGIN+'/bhoc/');page.screenshot(path=str(OUT/f'live-overview-{width}.png'));page.screenshot(path=str(OUT/f'live-overview-{width}-full.png'),full_page=True)
    page.locator('#erythrocyte-system').click();page.wait_for_url('**/bhoc/red-blood-cell/')
    page.locator('#blood-group-systems').scroll_into_view_if_needed();page.screenshot(path=str(OUT/f'live-rbc-blood-groups-{width}.png'))

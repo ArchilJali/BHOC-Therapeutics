@@ -101,15 +101,11 @@ def check():
     assert 'In recent years' in normalized(terms.main),'Approved recent-years wording lost'
     assert not (ROOT/'bhoc/artificial-blood-blood-substitute/index.html').exists(),'Closed standalone draft exposed'
     class_effect_route='/bhoc/class-effect-review/'
-    assert class_effect_route in home.links and class_effect_route in terms.links, 'Chapter 04 must be reachable from the map and terminology'
-    assert all(class_effect_route in page.links for page in pages.values()), 'Chapter 04 missing from chapter navigation'
-    chapter_source=(ROOT/'bhoc/class-effect-review/index.html').read_text()
-    chapter=Page(chapter_source)
-    assert chapter.h1count==1 and len(chapter.ids)==len(set(chapter.ids)), 'Chapter 04 headings or anchors invalid'
-    assert chapter.canonical==[ORIGIN+class_effect_route], 'Chapter 04 canonical mismatch'
-    assert '<loc>'+chapter.canonical[0]+'</loc>' in sitemap, 'Chapter 04 missing from sitemap'
-    assert 'Archil Jaliashvili, author' in normalized(chapter.main), 'Chapter 04 quote attribution missing'
-    assert not any(re.search(r'18443023|PMC10802128|jrv80007|182554|182565',link) for link in chapter.links), 'Natanson references must remain unlinked'
+    assert not any(class_effect_route in page.links for page in pages.values()), 'Draft Chapter 04 linked in navigation'
+    assert not (ROOT/'bhoc/class-effect-review/index.html').exists(), 'Draft Chapter 04 is publicly accessible'
+    assert ORIGIN+class_effect_route not in sitemap, 'Draft Chapter 04 listed in sitemap'
+    for rel in ('bhoc/index.html', 'news/index.html', 'news/knowledge-updates/index.html'):
+        assert class_effect_route not in (ROOT/rel).read_text(), (rel, 'draft Chapter 04 announced')
     print(f'PASS: {len(pages)} knowledge-map pages, {len(b["sourceParagraphs"])} original paragraphs, {len(b.get("archivedParagraphs",[]))} restored approved paragraphs; existing IDs/URLs and blood-group source preserved.')
 
 if __name__=='__main__':check()
