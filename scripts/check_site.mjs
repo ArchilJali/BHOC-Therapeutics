@@ -68,6 +68,7 @@ for(const [relative,data] of canonicalFiles){
 }
 
 const redirects={
+  'news/tissue-oxygen-delivery-human-globins/index.html':'https://bhoctherapeutics.com/science/tissue-oxygen-delivery-human-globins/',
   'archil-jaliashvili/index.html':'https://orcid.org/0009-0006-4712-4942',
   'historical-evolution/index.html':'https://bhoctherapeutics.com/bhoc/historical-evolution/',
   'bhoc/history/index.html':'https://bhoctherapeutics.com/bhoc/historical-evolution/',
