@@ -99,17 +99,12 @@ def check():
     assert 'blood-group-systems' in rbc.ids,'RBC blood-group section missing'
     terms=pages['bhoc/terminology/index.html']
     assert 'In recent years' in normalized(terms.main),'Approved recent-years wording lost'
+    assert 'In development' in normalized(terms.main),'Class-effect placeholder missing'
     assert not (ROOT/'bhoc/artificial-blood-blood-substitute/index.html').exists(),'Closed standalone draft exposed'
-    class_effect_route='/bhoc/class-effect-review/'
-    assert class_effect_route in home.links and class_effect_route in terms.links, 'Chapter 04 must be reachable from the map and terminology'
-    assert all(class_effect_route in page.links for page in pages.values()), 'Chapter 04 missing from chapter navigation'
-    chapter_source=(ROOT/'bhoc/class-effect-review/index.html').read_text()
-    chapter=Page(chapter_source)
-    assert chapter.h1count==1 and len(chapter.ids)==len(set(chapter.ids)), 'Chapter 04 headings or anchors invalid'
-    assert chapter.canonical==[ORIGIN+class_effect_route], 'Chapter 04 canonical mismatch'
-    assert '<loc>'+chapter.canonical[0]+'</loc>' in sitemap, 'Chapter 04 missing from sitemap'
-    assert 'Archil Jaliashvili, author' in normalized(chapter.main), 'Chapter 04 quote attribution missing'
-    assert not any(re.search(r'18443023|PMC10802128|jrv80007|182554|182565',link) for link in chapter.links), 'Natanson references must remain unlinked'
+    for p in pages.values():
+        assert not any('class-effect-review/' in href for href in p.links),'Unpublished class-effect article exposed'
+    assert not (ROOT/'bhoc/class-effect-review/index.html').exists(), 'Unpublished Chapter 04 route still exists'
+    assert '/bhoc/class-effect-review/' not in sitemap, 'Unpublished Chapter 04 remains in sitemap'
     print(f'PASS: {len(pages)} knowledge-map pages, {len(b["sourceParagraphs"])} original paragraphs, {len(b.get("archivedParagraphs",[]))} restored approved paragraphs; existing IDs/URLs and blood-group source preserved.')
 
 if __name__=='__main__':check()
