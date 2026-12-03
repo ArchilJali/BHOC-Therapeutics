@@ -46,11 +46,23 @@
     .article-body li { margin-bottom: .65rem; }
     .article-body figure { display: grid; justify-items: center; padding: 1.25rem; background: #eaf0ea; border-radius: .6rem; }
     .article-body img { width: min(100%, 195px); }
-    .publication-table { overflow-x: auto; border: 1px solid #c9dad2; border-radius: .5rem; }
-    .publication-table table { width: 100%; min-width: 35rem; border-collapse: collapse; }
-    .publication-table :is(th, td) { padding: .55rem .75rem; border-bottom: 1px solid #c9dad2; text-align: left; vertical-align: top; }
+    .publication-table { position: relative; border: 1px solid #c9dad2; border-radius: .5rem; overflow: hidden; }
+    .publication-table table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+    .publication-table .publication-year { width: 5rem; }
+    .publication-table .publication-paper { width: 54%; }
+    .publication-table :is(th, td) { padding: .75rem; text-align: left; vertical-align: top; }
     .publication-table thead { background: #eaf0ea; }
-    .publication-table tr:last-child :is(th, td) { border-bottom: 0; }
+    .publication-table tbody tr { border-top: 1px solid #c9dad2; }
+    .publication-table tr > :first-child { white-space: nowrap; overflow-wrap: normal; font-variant-numeric: tabular-nums; }
+    @media (max-width: 42rem) {
+      .publication-table :is(table, tbody) { display: block; }
+      .publication-table colgroup { display: none; }
+      .publication-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .publication-table tbody tr { display: grid; gap: .35rem; padding: .85rem 1rem; }
+      .publication-table tbody tr:first-child { border-top: 0; }
+      .publication-table tbody :is(th, td) { padding: 0; }
+      .publication-table tbody td:last-child { color: #365455; }
+    }
     .series-links { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #c9dad2; }
   </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="9SwV8W7kv8qdGkrTrb3arQ" async></script>
@@ -77,16 +89,16 @@
       <p>In 1986, Mchedlishvili and Manana Varazashvili compared blood sampled from different arterial pathways in anaesthetised rabbits. Blood in the carotid arteries had a higher red cell concentration and haematocrit than blood in the abdominal aorta supplying the hind limbs. The authors proposed that this distribution could favour oxygen supply to the brain. They measured red cell concentration and haematocrit. The question of how much oxygen reached brain tissue requires a measurement at the tissue level.</p>
       <p>Mchedlishvili also studied how red cells behave once blood reaches the smallest vessels. In a 2001 review with Nobuji Maeda, he identified a question for further study. How does the way red cells move through microvessels affect the oxygen they release? In 2002, his team used video microscopy to watch red cells aggregate in capillaries in a rat model. As aggregates formed, local blood flow slowed and could stop.</p>
       <h2>Selected papers on oxygen supply, ischemia and microcirculation</h2>
-      <div class="publication-table" role="region" aria-label="Selected publications" tabindex="0"><table><thead><tr><th scope="col">Year</th><th scope="col">Paper</th><th scope="col">What it studied</th></tr></thead><tbody>
-<tr><th scope="row">1973</th><td>G. I. Mchedlishvili. <em>Experimental model of controllable circulatory hypoxia (ischemia) of cerebral hemispheres.</em> Neuropatologia Polska. PMID 4760263.</td><td>A rabbit model for studying brain hypoxia caused by restricted blood flow.</td></tr>
-<tr><th scope="row">1975</th><td>G. I. Mchedlishvili, L. S. Nikolaishvili and R. V. Antia. <em>Are the pial arterial responses dependent on the direct effect of intravascular pressure and extravascular and intravascular PO2, PCO2, and pH?</em> Microvascular Research. PMID 2837.</td><td>Whether the arteries on the brain’s surface respond directly to pressure, oxygen and carbon dioxide partial pressures, and pH.</td></tr>
-<tr><th scope="row">1980</th><td>G. Mchedlishvili. <em>Physiological mechanisms controlling cerebral blood flow.</em> Stroke. PMID 6771898.</td><td>A review of blood flow regulation, including the roles of major cerebral arteries and smaller arteries on the brain’s surface.</td></tr>
-<tr><th scope="row">1984</th><td>G. Mchedlishvili and N. Kuridze. <em>The modular organization of the pial arterial system in phylogeny.</em> Journal of Cerebral Blood Flow &amp; Metabolism. PMID 6332116.</td><td>How the arterial networks supplying the cerebral cortex were organised in different vertebrate species.</td></tr>
-<tr><th scope="row">1986</th><td>G. Mchedlishvili and M. Varazashvili. <em>Systemic hemodynamic phenomenon accounting for advantageous oxygen supply to, and asymmetry of, the brain.</em> Brain Research. PMID 3779421.</td><td>How red cell concentrations differed among arterial pathways in rabbits, with implications for cerebral oxygen supply.</td></tr>
-<tr><th scope="row">1991</th><td>G. Mchedlishvili. <em>Dynamic structure of blood flow in microvessels.</em> Microcirculation, Endothelium, and Lymphatics. PMID 1762608.</td><td>How red cell concentration and movement vary with vessel diameter, flow rate and ischemia.</td></tr>
-<tr><th scope="row">2000</th><td>G. Mchedlishvili, R. Shakarishvili, N. Momtselidze, L. Gobejishvili, M. Aloeva and M. Mantskava. <em>Comparative values of erythrocyte aggregability versus other indices of hemorheological disorders in patients with ischemic brain infarcts.</em> Clinical Hemorheology and Microcirculation. PMID 10711816.</td><td>Red cell aggregation and other blood flow properties measured in venous samples from patients with ischemic brain infarction.</td></tr>
-<tr><th scope="row">2001</th><td>G. Mchedlishvili and N. Maeda. <em>Blood flow structure related to red cell flow: a determinant of blood fluidity in narrow microvessels.</em> Japanese Journal of Physiology. PMID 11281993.</td><td>A review of how red cells move through narrow vessels that identified oxygen release as a question for further research.</td></tr>
-<tr><th scope="row">2002</th><td>G. Mchedlishvili, M. Varazashvili and L. Gobejishvili. <em>Local RBC aggregation disturbing blood fluidity and causing stasis in microvessels.</em> Clinical Hemorheology and Microcirculation. PMID 12082258.</td><td>Direct observation of red cell aggregation and local flow stoppage in a rat model.</td></tr>
+      <div class="publication-table"><table role="table" aria-label="Selected papers on oxygen supply, ischemia and microcirculation"><colgroup><col class="publication-year"><col class="publication-paper"><col></colgroup><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Year</th><th scope="col" role="columnheader">Paper</th><th scope="col" role="columnheader">What it studied</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">1973</th><td role="cell">G. I. Mchedlishvili. <em>Experimental model of controllable circulatory hypoxia (ischemia) of cerebral hemispheres.</em> Neuropatologia Polska. PMID 4760263.</td><td role="cell">A rabbit model for studying brain hypoxia caused by restricted blood flow.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">1975</th><td role="cell">G. I. Mchedlishvili, L. S. Nikolaishvili and R. V. Antia. <em>Are the pial arterial responses dependent on the direct effect of intravascular pressure and extravascular and intravascular PO2, PCO2, and pH?</em> Microvascular Research. PMID 2837.</td><td role="cell">Whether the arteries on the brain’s surface respond directly to pressure, oxygen and carbon dioxide partial pressures, and pH.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">1980</th><td role="cell">G. Mchedlishvili. <em>Physiological mechanisms controlling cerebral blood flow.</em> Stroke. PMID 6771898.</td><td role="cell">A review of blood flow regulation, including the roles of major cerebral arteries and smaller arteries on the brain’s surface.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">1984</th><td role="cell">G. Mchedlishvili and N. Kuridze. <em>The modular organization of the pial arterial system in phylogeny.</em> Journal of Cerebral Blood Flow &amp; Metabolism. PMID 6332116.</td><td role="cell">How the arterial networks supplying the cerebral cortex were organised in different vertebrate species.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">1986</th><td role="cell">G. Mchedlishvili and M. Varazashvili. <em>Systemic hemodynamic phenomenon accounting for advantageous oxygen supply to, and asymmetry of, the brain.</em> Brain Research. PMID 3779421.</td><td role="cell">How red cell concentrations differed among arterial pathways in rabbits, with implications for cerebral oxygen supply.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">1991</th><td role="cell">G. Mchedlishvili. <em>Dynamic structure of blood flow in microvessels.</em> Microcirculation, Endothelium, and Lymphatics. PMID 1762608.</td><td role="cell">How red cell concentration and movement vary with vessel diameter, flow rate and ischemia.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">2000</th><td role="cell">G. Mchedlishvili, R. Shakarishvili, N. Momtselidze, L. Gobejishvili, M. Aloeva and M. Mantskava. <em>Comparative values of erythrocyte aggregability versus other indices of hemorheological disorders in patients with ischemic brain infarcts.</em> Clinical Hemorheology and Microcirculation. PMID 10711816.</td><td role="cell">Red cell aggregation and other blood flow properties measured in venous samples from patients with ischemic brain infarction.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">2001</th><td role="cell">G. Mchedlishvili and N. Maeda. <em>Blood flow structure related to red cell flow: a determinant of blood fluidity in narrow microvessels.</em> Japanese Journal of Physiology. PMID 11281993.</td><td role="cell">A review of how red cells move through narrow vessels that identified oxygen release as a question for further research.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">2002</th><td role="cell">G. Mchedlishvili, M. Varazashvili and L. Gobejishvili. <em>Local RBC aggregation disturbing blood fluidity and causing stasis in microvessels.</em> Clinical Hemorheology and Microcirculation. PMID 12082258.</td><td role="cell">Direct observation of red cell aggregation and local flow stoppage in a rat model.</td></tr>
 </tbody></table></div>
       <h2>How much oxygen reaches the tissue?</h2>
       <p>The question I take from Mchedlishvili’s work applies to both human and veterinary physiology. When blood reaches a tissue, how much of the oxygen it carries do the cells receive and use?</p>
