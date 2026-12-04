@@ -1,0 +1,54 @@
+.georgia-history-series {
+  --series-text: #244d49;
+  --series-muted: #48625d;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.georgia-history-series .georgia-series-motto {
+  display: block;
+  margin: 0 0 .65rem;
+  color: var(--series-text);
+  font: 500 clamp(1.25rem, 2.5vw, 1.65rem)/1.3 Georgia, serif;
+}
+.georgia-history-series .georgia-series-discipline,
+.georgia-history-series .georgia-series-name {
+  display: block;
+  margin: .35rem 0;
+  color: var(--series-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.georgia-series-discipline em,
+.georgia-series-name em {
+  display: inline;
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  font-style: italic;
+}
+.article-header .georgia-history-series {
+  --series-text: #f5fcf7;
+  --series-muted: #dceee7;
+  margin-top: 1.5rem;
+}
+.article-header .georgia-series-motto {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+.article-header .georgia-history-series h1 {
+  margin-top: 1.25rem;
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+}
+.article-header .georgia-series-meta { margin: 1rem 0 .5rem; }
+.georgia-series-reading { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; }
+.news-copy.georgia-history-series h2 { margin-top: 1rem; }
+.news-copy.georgia-history-series .news-meta {
+  margin: .75rem 0 1rem;
+  font-size: .875rem;
+  line-height: 1.6;
+  letter-spacing: .03em;
+  text-transform: none;
+}
+.feature-card .georgia-history-series { display: block; }
+.feature-card .georgia-history-series > strong { margin-top: 1rem; }
+.feature-card .georgia-series-meta { display: block; margin-top: .75rem; font-size: 1rem; line-height: 1.5; }
