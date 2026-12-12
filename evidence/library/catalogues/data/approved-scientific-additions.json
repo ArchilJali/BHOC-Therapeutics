@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-07",
+  "updated": "2026-12-12",
   "approval": "User-approved literature additions. Existing approval and source-review fields are retained per publication; the Oxyglobin literature batch was approved for incorporation on 30 October 2026.",
   "records": [
     {
@@ -2747,6 +2747,46 @@
       "verified": "2026-11-07",
       "release": "malaria-babesiosis-literature-20261107",
       "approval": "Archil explicitly authorized adding the previously listed missing records and updating the publication counter on 7 November 2026."
+    },
+    {
+      "id": "28800876",
+      "pmid": "28800876",
+      "doi": "10.1016/j.tmrv.2017.07.003",
+      "title": "The Effects of Red Blood Cell Transfusion on Tissue Oxygenation and the Microcirculation in the Intensive Care Unit: A Systematic Review",
+      "authors": "Nathan D Nielsen; Ignacio Martin-Loeches; Catherine Wentowski",
+      "year": "2017",
+      "journal": "Transfusion Medicine Reviews",
+      "volume": "31",
+      "issue": "4",
+      "pages": "205-222",
+      "publicationDate": "2017-10",
+      "direction": "Human Use",
+      "evidenceType": "Systematic review",
+      "evidenceGroup": "Systematic review",
+      "topics": [
+        "Red blood cell transfusion",
+        "Tissue oxygenation",
+        "Microcirculation",
+        "Intensive care",
+        "Patient blood management"
+      ],
+      "therapeuticAreas": [
+        "Critical Care & Oxygen Delivery"
+      ],
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/28800876/",
+      "publicationTypes": [
+        "Systematic Review"
+      ],
+      "affiliations": [
+        "Tulane University School of Medicine, New Orleans, USA",
+        "St James’s University Hospital, Trinity College Dublin, Ireland",
+        "Ochsner Clinic Foundation, New Orleans, USA"
+      ],
+      "approval": "Approved for inclusion in both Related Scientific Articles and Oxygen Diffusion & Microcirculation on 12 December 2026.",
+      "metadataSources": [
+        "https://pubmed.ncbi.nlm.nih.gov/28800876/",
+        "https://doi.org/10.1016/j.tmrv.2017.07.003"
+      ]
     }
   ]
 }

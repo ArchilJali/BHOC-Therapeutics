@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-07",
+  "updated": "2026-12-12",
   "records": [
     {
       "title": "Acute Safety Study of the Intravenous Injection of a Lyophilized Form of an Extracellular Hemoglobin, M101, in the Rat",
@@ -6477,6 +6477,67 @@
       "verification": "Bibliographic verification required",
       "recordType": "Bibliographic record",
       "catalogueSummary": "Conference abstract on the use of a hemoglobin-based oxygen carrier as a bridge during emergencies for patients unable to receive blood products. Published in Blood, volume 130, supplement 1, page 4926 (2017)."
+    },
+    {
+      "pmid": "28800876",
+      "doi": "10.1016/j.tmrv.2017.07.003",
+      "title": "The Effects of Red Blood Cell Transfusion on Tissue Oxygenation and the Microcirculation in the Intensive Care Unit: A Systematic Review",
+      "authors": "Nathan D Nielsen; Ignacio Martin-Loeches; Catherine Wentowski",
+      "year": "2017",
+      "journal": "Transfusion Medicine Reviews",
+      "citation": "Nielsen ND, Martin-Loeches I, Wentowski C. The Effects of Red Blood Cell Transfusion on Tissue Oxygenation and the Microcirculation in the Intensive Care Unit: A Systematic Review. Transfus Med Rev. 2017 Oct;31(4):205-222. doi: 10.1016/j.tmrv.2017.07.003.",
+      "product": "",
+      "keywords": "Red blood cell transfusion; Tissue oxygenation; Microcirculation; Intensive care; Patient blood management",
+      "directions": [
+        "Human Use"
+      ],
+      "institutions": [
+        "Tulane University School of Medicine",
+        "St James’s University Hospital",
+        "Trinity College Dublin",
+        "Ochsner Clinic Foundation"
+      ],
+      "species": [
+        "Human"
+      ],
+      "evidence": "Systematic review",
+      "urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/28800876/",
+        "https://doi.org/10.1016/j.tmrv.2017.07.003"
+      ],
+      "notes": [],
+      "provenance": [
+        {
+          "source": "Approved scientific additions",
+          "row": "28800876",
+          "title": "The Effects of Red Blood Cell Transfusion on Tissue Oxygenation and the Microcirculation in the Intensive Care Unit: A Systematic Review",
+          "year": "2017",
+          "doi": "10.1016/j.tmrv.2017.07.003",
+          "pmid": "28800876"
+        }
+      ],
+      "originalVerification": "PubMed record and abstract checked on 12 December 2026.",
+      "sourceReview": "Study methods and patient populations varied. These findings concern red cell transfusion in intensive care. They do not establish a clinical transfusion threshold or evaluate BHOC.",
+      "catalogue": "related",
+      "additionalCatalogues": [
+        "oxygen"
+      ],
+      "classificationBasis": "Clinical transfusion research with tissue oxygenation and microcirculatory endpoints.",
+      "id": "pub-pmid-28800876",
+      "verification": "PubMed metadata verified",
+      "recordType": "Bibliographic record",
+      "topics": [
+        "Red blood cell transfusion",
+        "Tissue oxygenation",
+        "Microcirculation",
+        "Intensive care",
+        "Patient blood management"
+      ],
+      "titleAliases": [
+        "Nielsen ND"
+      ],
+      "catalogueSummary": "Eleven of 17 intensive care studies found no overall improvement in measures of tissue oxygenation or microcirculation after red cell transfusion. Subgroup data from nine studies showed improvement in patients whose measurements were abnormal before transfusion.",
+      "evidenceBrief": "/news/red-blood-cell-transfusion-tissue-oxygenation/"
     },
     {
       "title": "A2A Adenosine receptor antagonists to weaken the hypoxia- HIF-1α driven immunosuppression and improve immunotherapies of cancer",

@@ -77,6 +77,18 @@ schema={'@context':'https://schema.org','@type':'ItemList','@id':'https://bhocth
 s=re.sub(r'<script[^>]*id="science-related-catalogue-schema"[\s\S]*?</script>','',s)
 s=s.replace('</head>','<script type="application/ld+json" id="science-related-catalogue-schema">'+json.dumps(schema,ensure_ascii=False).replace('</','<\\/')+'</script></head>')
 p.write_text(css(s))
+# Page 2 has its own features and repeats the same searchable Related section.
+page_two=BASE/'science/page/2/index.html'
+if page_two.exists():
+    second=page_two.read_text()
+    for pattern in (r'<section[^>]*id="scientific-catalogues"[^>]*>[\s\S]*?</section>',
+                    r'<script[^>]*id="science-related-catalogue-schema"[^>]*>[\s\S]*?</script>',
+                    r'<script[^>]*src="[^"]*catalogues/catalogues.js[^"]*"[^>]*></script>'):
+        shared=re.search(pattern,s)[0]
+        second,n=re.subn(pattern,lambda _:shared,second)
+        assert n==1, 'Expected one Science catalogue component on page 2'
+    page_two.write_text(second)
+
 
 def overview(kind):
     st=STATS[kind];link=PREFIX+PATHS[kind]

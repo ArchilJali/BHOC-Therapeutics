@@ -1,10 +1,10 @@
 {
-  "updated": "2026-11-07",
+  "updated": "2026-12-12",
   "total": {
-    "records": 688,
+    "records": 689,
     "groups": 11,
-    "institutions": 183,
-    "journals": 226,
+    "institutions": 187,
+    "journals": 227,
     "groupField": "speciesGroups",
     "groupLabel": "Species / model groups"
   },
@@ -18,18 +18,18 @@
       "groupLabel": "Species / model groups"
     },
     "oxygen": {
-      "records": 247,
+      "records": 248,
       "groups": 7,
-      "institutions": 17,
-      "journals": 50,
+      "institutions": 21,
+      "journals": 51,
       "groupField": "speciesGroups",
       "groupLabel": "Species / model groups"
     },
     "related": {
-      "records": 233,
+      "records": 234,
       "groups": 9,
-      "institutions": 93,
-      "journals": 136,
+      "institutions": 97,
+      "journals": 137,
       "groupField": "speciesGroups",
       "groupLabel": "Species / model groups"
     },
@@ -42,10 +42,10 @@
       "groupLabel": "Species / model groups"
     },
     "human": {
-      "records": 198,
+      "records": 199,
       "groups": 10,
-      "institutions": 81,
-      "journals": 96,
+      "institutions": 85,
+      "journals": 97,
       "groupField": "direction",
       "groupLabel": "Therapeutic areas"
     },
@@ -58,26 +58,26 @@
       "groupLabel": "Organ groups"
     },
     "all": {
-      "records": 688,
+      "records": 689,
       "groups": 11,
-      "institutions": 183,
-      "journals": 226,
+      "institutions": 187,
+      "journals": 227,
       "groupField": "speciesGroups",
       "groupLabel": "Species / model groups"
     }
   },
-  "publicRecords": 688,
+  "publicRecords": 689,
   "collectionTotals": {
-    "entries": 1047,
+    "entries": 1050,
     "collections": {
       "transplant": 65,
-      "human": 198,
+      "human": 199,
       "veterinary": 304,
-      "oxygen": 247,
-      "related": 233
+      "oxygen": 248,
+      "related": 234
     },
-    "distinctRecordsInFiveCollections": 679,
-    "repeatedPlacements": 368,
+    "distinctRecordsInFiveCollections": 680,
+    "repeatedPlacements": 370,
     "additionalProductRecordIds": [
       "pub-0fcfeb0c713c",
       "pub-24a6e7c41bb5",
@@ -89,12 +89,12 @@
       "pub-e31201f2d3fc",
       "pub-fa6f61740148"
     ],
-    "distinctRecordsInFullLibrary": 688
+    "distinctRecordsInFullLibrary": 689
   },
   "publicationCounter": {
     "baseline": 962,
-    "newPublications": 45,
-    "displayedTotal": 1007,
+    "newPublications": 46,
+    "displayedTotal": 1008,
     "newRecordIds": [
       "pub-doi-10-1136-inpract-27-8-399",
       "pub-feline-barfield-adamantos-2011-transfusions",
@@ -128,6 +128,7 @@
       "pub-pmid-24773100",
       "pub-pmid-27471729",
       "pub-pmid-28404245",
+      "pub-pmid-28800876",
       "pub-pmid-33872358",
       "pub-pmid-34626100",
       "pub-pmid-34672363",
@@ -147,5 +148,5 @@
   "duplicateIds": 0,
   "duplicateDOIs": 0,
   "duplicatePMIDs": 0,
-  "notes": "Catalogue totals are mutually exclusive. Application views can overlap. Missing affiliation, journal and model labels are excluded from those facet counts."
+  "notes": "Catalogue and application views can overlap. Each publication counts once in the combined view. Missing affiliation, journal and model labels are excluded from those facet counts."
 }

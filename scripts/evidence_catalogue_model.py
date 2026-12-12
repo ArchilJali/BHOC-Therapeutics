@@ -94,7 +94,10 @@ for r in RECORDS:
     if len(j)>100 or re.match(r'^(?:A\d+-|doi:|Edited by |Blood Transfusions and Blood Substitutes\. In:)',j) or j in REJECT_JOURNALS:j=''
     r['journalLabel']=j;r['institutions']=unique(r['institutions'])
 
-VIEWS={k:[r for r in RECORDS if r['catalogue']==k] for k in ['product','oxygen','related']}
+for r in RECORDS:
+    r['catalogues']=[r['catalogue'],*r.get('additionalCatalogues',[])]
+    assert len(set(r['catalogues']))==len(r['catalogues']) and set(r['catalogues']) <= {'product','oxygen','related'}
+VIEWS={k:[r for r in RECORDS if k in r['catalogues']] for k in ['product','oxygen','related']}
 VIEWS.update({k:[r for r in RECORDS if label in r['application']] for k,label in APP_LABELS.items()})
 VIEWS['all']=RECORDS
 
@@ -164,10 +167,10 @@ def audit():
     for field in ['id','doi','pmid']:
         c=Counter(str(r[field]).strip().casefold() for r in RECORDS if r[field])
         assert not [v for v,n in c.items() if n>1],f'Duplicate {field}'
-    assert sum(len(VIEWS[k]) for k in ['product','oxygen','related'])==len(RECORDS)
+    assert sum(len(VIEWS[k]) for k in ['product','oxygen','related'])==sum(len(r['catalogues']) for r in RECORDS)
     assert len({r['id'] for k in ['product','oxygen','related'] for r in VIEWS[k]})==len(RECORDS)
     assert sum(p['source']=='Oxygen Master' for r in ALL_RECORDS for p in r['provenance'])==243
     count_reconciliation()
     return {'updated':DATA['updated'],'total':TOTAL,'views':STATS,'publicRecords':len(RECORDS),'collectionTotals':collection_totals(),'publicationCounter':publication_counter(),
             'archivedIncompleteEntries':len(ALL_RECORDS)-len(RECORDS),'duplicateIds':0,'duplicateDOIs':0,'duplicatePMIDs':0,
-            'notes':'Catalogue totals are mutually exclusive. Application views can overlap. Missing affiliation, journal and model labels are excluded from those facet counts.'}
+            'notes':'Catalogue and application views can overlap. Each publication counts once in the combined view. Missing affiliation, journal and model labels are excluded from those facet counts.'}

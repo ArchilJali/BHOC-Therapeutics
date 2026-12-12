@@ -7,7 +7,7 @@ E=lambda value:html.escape(str(value or ''),quote=True)
 PREFIX='/evidence/library/'
 ORIGIN='https://bhoctherapeutics.com'
 VERSION='20261030-oxyglobin-review'
-COMBINED_VERSION='20261105-catalogue'
+COMBINED_VERSION='20261212-catalogue'
 SOCIAL_IMAGE_PATTERN=r'<meta\b[^>]*(?:property="og:image(?::[^"]+)?"|name="twitter:image(?::[^"]+)?")[^>]*>'
 # Catalogue shares use the same approved cover as the main BHOC homepage.
 SOCIAL_IMAGE_META=''.join(re.findall(SOCIAL_IMAGE_PATTERN,(ROOT/'index.html').read_text()))
@@ -99,7 +99,7 @@ def field(label,value,searchable=False):
 
 def card(r,kind):
     combined=kind=='all'
-    attrs={'year':r['year'],'application':'|'.join(r['application']),'species':'|'.join(r['speciesGroups']), 'journal':r['journalLabel'],'institution':'|'.join(r['institutions']),'product':'|'.join(r['products']), 'direction':'|'.join(r['direction']),'organ':'|'.join(r['organ']),'evidence':'|'.join(r['evidenceGroups']), 'catalogue':r['catalogue'],'site':'|'.join(r['sites']),'author':r['authors'],'title':r['title'], 'legacy':'|'.join(r['legacyIds'])}
+    attrs={'year':r['year'],'application':'|'.join(r['application']),'species':'|'.join(r['speciesGroups']), 'journal':r['journalLabel'],'institution':'|'.join(r['institutions']),'product':'|'.join(r['products']), 'direction':'|'.join(r['direction']),'organ':'|'.join(r['organ']),'evidence':'|'.join(r['evidenceGroups']), 'catalogue':'|'.join(r['catalogues']),'site':'|'.join(r['sites']),'author':r['authors'],'title':r['title'], 'legacy':'|'.join(r['legacyIds'])}
     # The combined view reuses the title, author and original citation fields already in each card.
     search=[r['journal']] if combined else [r['title'],r['authors'],r['journal'],r['citation'],r['doi'],r['pmid']]
     search.extend([r['keywords'],r['product'],*r['institutions'],*r['species'],*r.get('titleAliases',[])])
@@ -122,7 +122,7 @@ def card(r,kind):
     availability='' if links else '<p class="source-availability">Citation record. A verified article link or abstract is not currently available.</p>'
     note='<p class="metadata-note">Bibliographic details require source verification.</p>' if r['verification']=='Bibliographic verification required' else ''
     return f'''<article class="publication" id="{r['id']}" {' '.join('data-'+k+'="'+E(v)+'"' for k,v in attrs.items())}>
-{''.join('<span id="'+E(alias)+'"></span>' for alias in r.get('aliases',[]))}<div class="record-meta"><span>{E(r['year'] or 'Year not recorded')}</span><span>{E(' · '.join(r['speciesGroups']))}</span>{'<span>'+E(TITLES[r['catalogue']])+'</span>' if kind=='all' else ''}</div>
+{''.join('<span id="'+E(alias)+'"></span>' for alias in r.get('aliases',[]))}<div class="record-meta"><span>{E(r['year'] or 'Year not recorded')}</span><span>{E(' · '.join(r['speciesGroups']))}</span>{'<span>'+E(' · '.join(TITLES[k] for k in r['catalogues']))+'</span>' if kind=='all' else ''}</div>
 <h2>{E(r['title'])}</h2><p class="citation-line">{E(' · '.join(v for v in [r['authors'],r['journalLabel']] if v))}</p>
 <div class="source-links">{''.join(links)}</div>
 <details><summary>{summary_label}</summary>{annotation}{availability}{note}<dl>{details}</dl>{'<p>'+E(r['sourceReview'])+'</p>' if r['sourceReview'] else ''}{'<p>'+E('; '.join(r['notes']))+'</p>' if r['notes'] else ''}</details></article>'''

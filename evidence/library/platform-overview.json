@@ -1,8 +1,8 @@
 {
   "publicationCounter": {
     "baseline": 962,
-    "newPublications": 45,
-    "displayedTotal": 1007,
+    "newPublications": 46,
+    "displayedTotal": 1008,
     "newRecordIds": [
       "pub-doi-10-1136-inpract-27-8-399",
       "pub-feline-barfield-adamantos-2011-transfusions",
@@ -36,6 +36,7 @@
       "pub-pmid-24773100",
       "pub-pmid-27471729",
       "pub-pmid-28404245",
+      "pub-pmid-28800876",
       "pub-pmid-33872358",
       "pub-pmid-34626100",
       "pub-pmid-34672363",
@@ -52,16 +53,16 @@
     ]
   },
   "collectionTotals": {
-    "entries": 1047,
+    "entries": 1050,
     "collections": {
       "transplant": 65,
-      "human": 198,
+      "human": 199,
       "veterinary": 304,
-      "oxygen": 247,
-      "related": 233
+      "oxygen": 248,
+      "related": 234
     },
-    "distinctRecordsInFiveCollections": 679,
-    "repeatedPlacements": 368,
+    "distinctRecordsInFiveCollections": 680,
+    "repeatedPlacements": 370,
     "additionalProductRecordIds": [
       "pub-0fcfeb0c713c",
       "pub-24a6e7c41bb5",
@@ -73,22 +74,22 @@
       "pub-e31201f2d3fc",
       "pub-fa6f61740148"
     ],
-    "distinctRecordsInFullLibrary": 688
+    "distinctRecordsInFullLibrary": 689
   },
-  "snapshot": "2026-11-07",
-  "uniquePublications": 688,
-  "hubPlacements": 567,
+  "snapshot": "2026-12-12",
+  "uniquePublications": 689,
+  "hubPlacements": 568,
   "evidenceHubs": 3,
-  "indexedAuthorInstitutions": 183,
-  "normalizedJournalLabels": 226,
+  "indexedAuthorInstitutions": 187,
+  "normalizedJournalLabels": 227,
   "catalogues": {
     "product": 208,
-    "oxygen": 247,
-    "related": 233
+    "oxygen": 248,
+    "related": 234
   },
   "hubs": {
     "veterinary": 304,
-    "human": 198,
+    "human": 199,
     "transplant": 65
   },
   "notes": {

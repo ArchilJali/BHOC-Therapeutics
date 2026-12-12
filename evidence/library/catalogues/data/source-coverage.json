@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-07",
+  "checked": "2026-12-12",
   "sources": [
     {
       "source": "Master Catalogue",
@@ -51,8 +51,8 @@
     },
     {
       "source": "Approved scientific additions",
-      "rows": 78,
-      "retainedRows": 78,
+      "rows": 79,
+      "retainedRows": 79,
       "missingRows": 0
     }
   ],
@@ -74,17 +74,17 @@
       "missingRows": 0
     }
   ],
-  "sourceOccurrences": 1228,
-  "retainedRecordsIncludingFragments": 736,
+  "sourceOccurrences": 1229,
+  "retainedRecordsIncludingFragments": 737,
   "repeatedSourceOccurrences": 492,
   "incompleteSourceFragments": 48,
-  "publicRecords": 688,
+  "publicRecords": 689,
   "catalogues": {
-    "oxygen": 247,
-    "related": 233,
+    "oxygen": 248,
+    "related": 234,
     "product": 208
   },
   "missingSourceRows": 0,
-  "calculation": "1228 source occurrences - 492 repeated occurrences - 48 incomplete fragments = 688 public records",
-  "note": "This verifies coverage of the supplied files. It does not claim that this collection contains every publication in the scientific literature."
+  "calculation": "1229 source occurrences - 492 repeated occurrences - 48 incomplete fragments = 689 public records",
+  "note": "This verifies coverage of the supplied files. It does not claim that this collection contains every publication in the scientific literature. The Nielsen review appears in two catalogues under one publication ID."
 }

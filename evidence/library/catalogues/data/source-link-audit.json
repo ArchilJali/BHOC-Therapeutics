@@ -1,10 +1,10 @@
 {
-  "checked": "2026-11-07",
+  "checked": "2026-12-12",
   "scope": "All public catalogue source links. PubMed and DOI identifiers matched to source titles; other destinations checked by HTTP response and page title. Metadata validation does not guarantee unrestricted publisher full-text access.",
-  "publicRecords": 688,
-  "uniqueUrlsChecked": 1007,
+  "publicRecords": 689,
+  "uniqueUrlsChecked": 1009,
   "states": {
-    "matched": 989,
+    "matched": 991,
     "access-limited": 10,
     "matched-publisher-metadata": 3,
     "search-query-removed": 1,
@@ -10981,6 +10981,28 @@
           "method": "Search-indexed primary University of Pretoria Faculty Day programme confirms the title, three named authors and 28 September 2006 date. Direct document retrieval was intermittently unavailable (HTTP 503/timeout).",
           "sourceTitle": "Oxyglobin and packed red cell transfusions provide similar blood gas, acid base, haemodynamic and subjective benefits in a canine Babesia canis rossi model of anaemia",
           "checked": "2026-11-07"
+        }
+      ]
+    },
+    "pub-pmid-28800876": {
+      "publicLinks": [
+        "https://pubmed.ncbi.nlm.nih.gov/28800876/",
+        "https://doi.org/10.1016/j.tmrv.2017.07.003"
+      ],
+      "checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28800876/",
+          "state": "matched",
+          "method": "PMID, DOI, authors and title matched to PubMed. Abstract reviewed.",
+          "sourceTitle": "The Effects of Red Blood Cell Transfusion on Tissue Oxygenation and the Microcirculation in the Intensive Care Unit: A Systematic Review",
+          "checked": "2026-12-12"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.tmrv.2017.07.003",
+          "state": "matched",
+          "method": "PMID, DOI, authors and title matched to PubMed. Abstract reviewed.",
+          "sourceTitle": "The Effects of Red Blood Cell Transfusion on Tissue Oxygenation and the Microcirculation in the Intensive Care Unit: A Systematic Review",
+          "checked": "2026-12-12"
         }
       ]
     }
