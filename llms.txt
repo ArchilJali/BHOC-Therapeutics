@@ -1,0 +1,18 @@
+# BHOC Therapeutics
+
+> Biological Hemoglobin Oxygen Carrier research and Precision Oxygen Therapeutics.
+
+This site provides scientific and educational research information. BHOC development concepts are investigational; research evidence and historical product findings do not establish approval, safety or efficacy of BHOC.
+
+## Research and evidence
+
+- [Hematology and transfusion medicine](https://bhoctherapeutics.com/science/)
+- [Red blood cell transfusion and hemoglobin dose](https://bhoctherapeutics.com/science/rbc-unit-hemoglobin-dose-variability.html)
+- [Donor blood and blood supply](https://bhoctherapeutics.com/applications/donor-blood-availability/)
+- [Hemoglobin-based oxygen carriers (HBOCs)](https://bhoctherapeutics.com/bhoc/terminology/)
+- [Tissue oxygenation and microcirculation](https://bhoctherapeutics.com/bhoc/microcirculation-tissue-oxygenation/)
+- [Kidney transplantation and perfusion](https://bhoctransplant.com/kidney-perfusion.html)
+- [Machine perfusion and organ preservation](https://bhoctransplant.com/organ-preservation.html)
+- [Veterinary blood transfusion](https://bhocvet.com/canine-blood-transfusion.html)
+- [Scientific evidence library](https://bhoctherapeutics.com/evidence/library/)
+- [All research topics](https://bhoctherapeutics.com/topics/)
