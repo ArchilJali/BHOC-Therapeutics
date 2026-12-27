@@ -12,7 +12,7 @@
     {name: 'Science', href: '/science/', path: '/science/'},
     {name: 'Technology', href: '/technology/', path: '/technology/'},
     {name: 'Applications', href: '/applications/', path: '/applications/'},
-    {name: 'Search Evidence', href: '/evidence/library/catalogues/', path: '/evidence/'},
+    {name: 'Evidence', href: '/evidence/library/catalogues/', path: '/evidence/'},
     {name: 'Concepts & Hypotheses', href: '/evidence/library/concepts-hypotheses/', path: '/evidence/library/concepts-hypotheses/'},
     {name: 'News', href: '/news/', path: '/news/'},
     {name: 'Company', href: '/#company', path: '/#company'},
