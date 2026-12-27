@@ -7,12 +7,6 @@
  if(relocated?.hasAttribute('data-record-redirect')){location.replace(relocated.querySelector('a').href);return;}
  const context=holder.closest('[data-view]')||document.body,prefix=context.dataset.queryPrefix||'';
  const rows=[...holder.querySelectorAll('.publication')],$=id=>document.getElementById(id);
- // Preserve the user-approved display baseline and count each new publication once.
- const publicationMetrics=[...context.querySelectorAll('[data-metric="publicationCounter"]')].map(metric=>{
-  const label=metric.parentElement.querySelector('span');
-  metric.setAttribute('aria-live','polite');
-  return {metric,total:metric.textContent,label,labelText:label?.textContent||''};
- });
  const normal=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const searchText=new Map(rows.map(row=>[row,normal([row.dataset.title,row.dataset.author,row.dataset.search,...Array.from(row.querySelectorAll('[data-search-field]'),field=>field.textContent)].join(' '))]));
  const list=(row,key)=>(row.dataset[key]||'').split('|').filter(Boolean);
@@ -61,7 +55,7 @@
   const pages=Math.max(1,Math.ceil(matching.length/pageSize));page=Math.max(1,Math.min(page,pages));
   rows.forEach(r=>r.hidden=true);matching.slice((page-1)*pageSize,page*pageSize).forEach(r=>{r.hidden=false;holder.append(r);});
   const start=matching.length?(page-1)*pageSize+1:0,end=Math.min(page*pageSize,matching.length);
-  $('result-count').textContent=(context.dataset.view==='all'?(filtered?`${matching.length} matching publications · `:''):`${matching.length} of ${rows.length} publication records · `)+`Showing ${start}–${end} · Page ${page} of ${pages}`;
+  $('result-count').textContent=(context.dataset.view==='all'?(filtered?`${matching.length} matching publications · `:`${rows.length} publications · `):`${matching.length} of ${rows.length} publication records · `)+`Showing ${start}–${end} · Page ${page} of ${pages}`;
   $('page-label').textContent=`Page ${page} of ${pages}`;$('previous').disabled=page===1;$('next').disabled=page===pages;$('empty').hidden=matching.length>0;
   $('page-numbers').replaceChildren();$('page-numbers').closest('nav').hidden=pages===1;
   const numbered=pages<=7?Array.from({length:pages},(_,i)=>i+1):page<=4?[1,2,3,4,5,pages]:page>=pages-3?[1,pages-4,pages-3,pages-2,pages-1,pages]:[1,page-1,page,page+1,pages];
@@ -71,9 +65,9 @@
   });
   const stats={records:matching.length,groups:unique(matching.flatMap(r=>list(r,context.dataset.group))).size,institutions:unique(matching.flatMap(r=>list(r,'institution'))).size,journals:unique(matching.map(r=>r.dataset.journal)).size};
   for(const [key,value] of Object.entries(stats))context.querySelectorAll('[data-metric="'+key+'"]').forEach(metric=>{metric.textContent=value;});
-  for(const {metric,total,label,labelText} of publicationMetrics){
-   metric.textContent=filtered?matching.length:total;
-   if(label)label.textContent=filtered?'Publication records in this selection':labelText;
+  if(context.dataset.view==='all'){
+    const label=context.querySelector('[data-metric="records"] + span');
+    if(label)label.textContent=filtered?'Matching publications':'Searchable publications';
   }
   const query=prefix?new URLSearchParams([...new URLSearchParams(location.search)].filter(([key])=>!key.startsWith(prefix))):new URLSearchParams();for(const id of controls){const value=$(id).value;if(value&&!(id==='sort'&&value==='newest'))query.set(prefix+id,value);}if(legacyScope)query.set(prefix+'scope',legacyScope);
   if(page>1)query.set(prefix+'page',page);

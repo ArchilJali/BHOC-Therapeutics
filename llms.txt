@@ -21,3 +21,9 @@ This site provides scientific and educational research information. BHOC develop
 - [Veterinary blood transfusion](https://bhocvet.com/canine-blood-transfusion.html)
 - [Scientific evidence library](https://bhoctherapeutics.com/evidence/library/)
 - [All research topics](https://bhoctherapeutics.com/topics/)
+
+## Find a page or paper
+
+- [Visual site map](https://bhoctherapeutics.com/site-map/)
+- [Research summaries](https://bhoctherapeutics.com/site-map/#studies)
+- [Search 701 publications](https://bhoctherapeutics.com/evidence/library/catalogues/)

@@ -75,7 +75,7 @@ assert platform['hubs']=={k:STATS[k]['records'] for k in APP_LABELS}
 for p in [BASE/'index.html',BASE/'science/index.html',ROOT/'evidence/index.html']:
     s=p.read_text();assert '48 incomplete imported fragments' not in s
     assert s.count('id="scientific-catalogues"')==1
-assert len(VIEWS['human'])==199
+assert len(VIEWS['human'])==211
 oncology=[r for r in VIEWS['human'] if 'Oncology & Tumor Oxygenation' in r['direction']]
 assert len(oncology)==2, 'Requested oncology filter must show two records'
 assert any(r['pmid']=='19816963' and 'Mechanistic / in silico research context' in r['evidenceGroups'] for r in oncology), 'Bioreactor model must remain labelled as mechanistic context'
@@ -99,7 +99,7 @@ assert json.loads((BASE/'catalogues/data/count-reconciliation.json').read_text()
 assert reconciliation['originalSourceRows']==475 and reconciliation['originalDistinctRecords']==334
 assert reconciliation['netAddedRecords']==367
 home_metrics=re.search(r'<section aria-label="Evidence Library statistics">([\s\S]*?)</section>',home)[1]
-assert [int(v) for v in re.findall(r'<strong\b[^>]*>(\d+)</strong>',home_metrics)]==[publication_counter()['displayedTotal'],TOTAL['groups'],TOTAL['institutions'],TOTAL['journals']], 'Homepage statistics are stale'
+assert [int(v) for v in re.findall(r'<strong\b[^>]*>(\d+)</strong>',home_metrics)]==[len(RECORDS),TOTAL['groups'],TOTAL['institutions'],TOTAL['journals']], 'Homepage statistics are stale'
 for merged in DATA['mergedRecords']:
     old=merged['record'];target=next(r for r in RECORDS if r['id']==merged['retainedId'])
     assert old['id'] not in {r['id'] for r in RECORDS}
@@ -122,13 +122,14 @@ assert coverage['retainedRecordsIncludingFragments']==len(ALL_RECORDS)
 assert coverage['catalogues']=={k:len(VIEWS[k]) for k in ['product','oxygen','related']}
 
 collection_stats=collection_totals()
-assert collection_stats['entries']==1062
-assert collection_stats['collections']=={'transplant':65,'human':199,'veterinary':304,'oxygen':248,'related':246}
+assert collection_stats['entries']==1074
+assert collection_stats['collections']=={'transplant':65,'human':211,'veterinary':304,'oxygen':248,'related':246}
 assert collection_stats['distinctRecordsInFiveCollections']==692
 assert len(collection_stats['additionalProductRecordIds'])==9
 assert collection_stats['distinctRecordsInFullLibrary']==len(RECORDS)
 for source in [home,combined]:
     assert 'data-publication-counter>1020</strong>' in source
+    assert f'>{len(RECORDS)}</strong><span>Searchable publications</span>' in source
     assert 'Library entries' in source
     assert 'Distinct publications' not in source
     for kind in COLLECTIONS:
@@ -143,6 +144,7 @@ malaria_ids={r['id'] for r in malaria_release['records']}
 assert len(malaria_ids)==malaria_release['newPublications']==4
 precision_ids=['pub-pmid-22238040', 'pub-pmid-23263574', 'pub-pmid-31613432', 'pub-pmid-33175276', 'pub-pmid-36278971', 'pub-pmid-38501205', 'pub-pmid-38619625', 'pub-pmid-38668955', 'pub-pmid-39875948', 'pub-pmid-40501321', 'pub-pmid-41661051', 'pub-pmid-41893026']
 precision_ids=set(precision_ids)
+assert precision_ids <= {r['id'] for r in VIEWS['human']}
 assert len(precision_ids)==12 and precision_ids <= {r['id'] for r in VIEWS['related']}
 assert all(r['pmid'] and r['doi'] and len(link_audit['records'][r['id']]['publicLinks'])==2 for r in RECORDS if r['id'] in precision_ids)
 assert set(publication_counter()['newRecordIds'])=={'pub-pmid-12683610','pub-pmid-1111380','pub-pmid-3740627','pub-pmid-19430240','pub-pmid-24612155','pub-muir-oc99-2014','pub-pmid-19816963','pub-pmid-33872358','pub-pmid-39407836','pub-pmid-42376265'}|oxy_ids|{'pub-doi-10-1136-inpract-27-8-399'}|set(['pub-feline-maldonado-moreno-2023-pima', 'pub-feline-barfield-adamantos-2011-transfusions', 'pub-feline-rebel-2002-cerebral-ischaemia', 'pub-feline-rebel-2003-cerebrovascular-response', 'pub-feline-taylor-2021-isfm-guidelines', 'pub-feline-crystal-1999-no-matching-donor', 'pub-feline-nolte-1999-acetaminophen'])|malaria_ids|{'pub-pmid-28800876'}|precision_ids
