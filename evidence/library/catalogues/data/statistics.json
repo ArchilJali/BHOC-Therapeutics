@@ -42,10 +42,10 @@
       "groupLabel": "Species / model groups"
     },
     "human": {
-      "records": 199,
+      "records": 211,
       "groups": 10,
       "institutions": 85,
-      "journals": 97,
+      "journals": 102,
       "groupField": "direction",
       "groupLabel": "Therapeutic areas"
     },
@@ -68,16 +68,16 @@
   },
   "publicRecords": 701,
   "collectionTotals": {
-    "entries": 1062,
+    "entries": 1074,
     "collections": {
       "transplant": 65,
-      "human": 199,
+      "human": 211,
       "veterinary": 304,
       "oxygen": 248,
       "related": 246
     },
     "distinctRecordsInFiveCollections": 692,
-    "repeatedPlacements": 370,
+    "repeatedPlacements": 382,
     "additionalProductRecordIds": [
       "pub-0fcfeb0c713c",
       "pub-24a6e7c41bb5",

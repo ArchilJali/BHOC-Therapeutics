@@ -6,7 +6,7 @@
 
   const HOME = 'https://bhoctherapeutics.com/';
   const LIBRARY = '/evidence/library/';
-  const releaseSummary = 'First published 20 Aug 2026 · 108 updates · Last updated 27 Dec 2026 · Version 26.12.27';
+  const releaseSummary = 'First published 20 Aug 2026 · 109 updates · Last updated 27 Dec 2026 · Version 26.12.27.1';
   const routes = [
     {name: 'BHOC', href: '/bhoc/', path: '/bhoc/'},
     {name: 'Science', href: '/science/', path: '/science/'},
@@ -204,11 +204,11 @@
             <div class="bhoc-shell-social"><a href="https://www.facebook.com/people/BHOC-Therapeutics/61596165279693/" target="_blank" rel="noopener noreferrer" aria-label="BHOC Therapeutics on Facebook" title="Facebook" style="color:#1877f2"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 22v-9h3l.5-3.5h-3.5V7.25c0-1.01.28-1.75 1.75-1.75H17V2.37A23.7 23.7 0 0 0 14.44 2C11.9 2 10 3.55 10 6.4v3.1H7V13h3v9h3.5Z"/></svg></a><a href="https://www.linkedin.com/company/bhoc-therapeutics/" aria-label="BHOC Therapeutics on LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.3 7.9H1.8V19h3.5V7.9ZM3.55 2.5A2.04 2.04 0 1 0 3.55 6.58 2.04 2.04 0 0 0 3.55 2.5ZM19 12.65c0-3.35-1.79-4.91-4.18-4.91-1.93 0-2.79 1.06-3.27 1.8V7.9H8.06V19h3.49v-5.5c0-1.45.27-2.86 2.08-2.86 1.78 0 1.8 1.67 1.8 2.96V19H19v-6.35Z"/></svg></a><a href="https://www.youtube.com/@BHOCTherapeutics" aria-label="BHOC Therapeutics on YouTube" title="YouTube @BHOCTherapeutics" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"/><path d="m10 9 5.5 3-5.5 3Z" fill="white"/></svg></a></div>
             <a href="/bhoc/">What It Really Is. Why It Exists. →</a>
           </div>
-          <div><strong>Science</strong><a href="/science/">Overview</a><a href="/topics/">Research topics</a><a href="/evidence/library/historical-sources/">Historical Sources</a><a href="/evidence/library/science/">Evidence &amp; Publications</a><a href="/science/">How It Works</a><a href="/evidence/library/concepts-hypotheses/">Concepts & Hypotheses ↗</a></div>
-          <div><strong>Technology</strong><a href="/technology/">BHOC Platform</a><a href="/technology/">Design Principles</a></div>
-          <div><strong>Applications</strong><a href="/applications/#precision-oxygenation">Precision Oxygenation in Healthcare</a><a href="/applications/">Clinical Contexts</a><a href="https://bhocvet.com/">BHOC Veterinary</a></div>
-          <div><strong>Company</strong><a href="/#company">About</a><a href="/news/">News</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Notice</a></div>
-          <div><strong>Investors & Partners</strong><a href="/partners/">Overview</a><a href="/partners/">Resources</a></div>
+          <div><strong>Science</strong><a href="/evidence/library/catalogues/">Search publications</a><a href="/science/">Overview</a><a href="/topics/">Research topics</a><a href="/evidence/library/historical-sources/">Historical Sources</a><a href="/evidence/library/science/">Evidence &amp; Publications</a><a href="/science/">How It Works</a><a href="/evidence/library/concepts-hypotheses/">Concepts & Hypotheses ↗</a></div>
+          <div><strong>Technology</strong><a href="/technology/">BHOC Platform</a><a href="/bhoc/precision-oxygen-therapeutics/">Precision Oxygen Therapeutics</a></div>
+          <div><strong>Applications</strong><a href="/applications/#precision-oxygenation">Precision Oxygenation in Healthcare</a><a href="/applications/#human-healthcare">Human Healthcare</a><a href="https://bhocvet.com/">BHOC Veterinary</a></div>
+          <div><strong>Company</strong><a href="/site-map/">Visual site map</a><a href="/#company">About</a><a href="/news/">News</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Notice</a></div>
+          <div><strong>Investors & Partners</strong><a href="/partners/">Overview</a><a href="/contact/">Contact the team</a></div>
         </div>
         <div class="bhoc-shell-footer-bottom">${releaseSummary} · <a href="https://bhocvet.com/">BHOC Veterinary</a> · <a href="https://bhoctherapeutics.com/evidence/library/">BHOC Information Hub</a><br>Scientific and educational website in development. References to Oxyglobin, Hemopure, HBOC and other third-party technologies are provided for scientific and historical context and do not imply ownership, affiliation or approved indications. © 2026 BHOC Therapeutics.</div>
       </div>`;
