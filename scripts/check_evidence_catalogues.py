@@ -97,7 +97,7 @@ assert home.count('id="all-publications-entry"')==1 and 'Search all publications
 reconciliation=count_reconciliation()
 assert json.loads((BASE/'catalogues/data/count-reconciliation.json').read_text())==reconciliation
 assert reconciliation['originalSourceRows']==475 and reconciliation['originalDistinctRecords']==334
-assert reconciliation['netAddedRecords']==355
+assert reconciliation['netAddedRecords']==367
 home_metrics=re.search(r'<section aria-label="Evidence Library statistics">([\s\S]*?)</section>',home)[1]
 assert [int(v) for v in re.findall(r'<strong\b[^>]*>(\d+)</strong>',home_metrics)]==[publication_counter()['displayedTotal'],TOTAL['groups'],TOTAL['institutions'],TOTAL['journals']], 'Homepage statistics are stale'
 for merged in DATA['mergedRecords']:
@@ -112,7 +112,7 @@ for merged in DATA['mergedRecords']:
 assert home.index('class="regulatory-strip"')<home.index('id="evidence-hubs"')<home.index('id="scientific-catalogues"')
 assert json.loads((ROOT/'site-release.json').read_text())==json.loads((BASE/'version.json').read_text()),'Release counter mismatch'
 print('PASS: Science and Related expose the same collection; application hubs stay together; release counters agree.')
-print('PASS: all 475 legacy source rows map to 334 distinct records; 355 net additions; all original source occurrences retained.')
+print('PASS: all 475 legacy source rows map to 334 distinct records; 367 net additions; all original source occurrences retained.')
 print('PASS: one public catalogue source; no duplicate IDs, DOI or PMID; all 243 Oxygen Master source rows retained in the source archive.')
 
 coverage=json.loads((BASE/'catalogues/data/source-coverage.json').read_text())
@@ -122,28 +122,32 @@ assert coverage['retainedRecordsIncludingFragments']==len(ALL_RECORDS)
 assert coverage['catalogues']=={k:len(VIEWS[k]) for k in ['product','oxygen','related']}
 
 collection_stats=collection_totals()
-assert collection_stats['entries']==1050
-assert collection_stats['collections']=={'transplant':65,'human':199,'veterinary':304,'oxygen':248,'related':234}
-assert collection_stats['distinctRecordsInFiveCollections']==680
+assert collection_stats['entries']==1062
+assert collection_stats['collections']=={'transplant':65,'human':199,'veterinary':304,'oxygen':248,'related':246}
+assert collection_stats['distinctRecordsInFiveCollections']==692
 assert len(collection_stats['additionalProductRecordIds'])==9
 assert collection_stats['distinctRecordsInFullLibrary']==len(RECORDS)
 for source in [home,combined]:
-    assert 'data-publication-counter>1008</strong>' in source
+    assert 'data-publication-counter>1020</strong>' in source
     assert 'Library entries' in source
     assert 'Distinct publications' not in source
     for kind in COLLECTIONS:
         assert 'data-collection-link="'+kind+'"' in source
 assert "{name: 'Evidence', href: '/evidence/library/catalogues/', path: '/evidence/'}" in (ROOT/'unified-shell.js').read_text()
-assert publication_counter()['baseline']==962 and publication_counter()['newPublications']==46
+assert publication_counter()['baseline']==962 and publication_counter()['newPublications']==58
 oxy_release=read('catalogues/data/oxyglobin-literature-review-20261030.json')
 oxy_ids={r['id'] for r in oxy_release['records']}
 assert len(oxy_ids)==23 and oxy_release['newByCatalogue']=={'product':12,'related':11}
 malaria_release=read('catalogues/data/malaria-babesiosis-literature-20261107.json')
 malaria_ids={r['id'] for r in malaria_release['records']}
 assert len(malaria_ids)==malaria_release['newPublications']==4
-assert set(publication_counter()['newRecordIds'])=={'pub-pmid-12683610','pub-pmid-1111380','pub-pmid-3740627','pub-pmid-19430240','pub-pmid-24612155','pub-muir-oc99-2014','pub-pmid-19816963','pub-pmid-33872358','pub-pmid-39407836','pub-pmid-42376265'}|oxy_ids|{'pub-doi-10-1136-inpract-27-8-399'}|set(['pub-feline-maldonado-moreno-2023-pima', 'pub-feline-barfield-adamantos-2011-transfusions', 'pub-feline-rebel-2002-cerebral-ischaemia', 'pub-feline-rebel-2003-cerebrovascular-response', 'pub-feline-taylor-2021-isfm-guidelines', 'pub-feline-crystal-1999-no-matching-donor', 'pub-feline-nolte-1999-acetaminophen'])|malaria_ids|{'pub-pmid-28800876'}
+precision_ids=['pub-pmid-22238040', 'pub-pmid-23263574', 'pub-pmid-31613432', 'pub-pmid-33175276', 'pub-pmid-36278971', 'pub-pmid-38501205', 'pub-pmid-38619625', 'pub-pmid-38668955', 'pub-pmid-39875948', 'pub-pmid-40501321', 'pub-pmid-41661051', 'pub-pmid-41893026']
+precision_ids=set(precision_ids)
+assert len(precision_ids)==12 and precision_ids <= {r['id'] for r in VIEWS['related']}
+assert all(r['pmid'] and r['doi'] and len(link_audit['records'][r['id']]['publicLinks'])==2 for r in RECORDS if r['id'] in precision_ids)
+assert set(publication_counter()['newRecordIds'])=={'pub-pmid-12683610','pub-pmid-1111380','pub-pmid-3740627','pub-pmid-19430240','pub-pmid-24612155','pub-muir-oc99-2014','pub-pmid-19816963','pub-pmid-33872358','pub-pmid-39407836','pub-pmid-42376265'}|oxy_ids|{'pub-doi-10-1136-inpract-27-8-399'}|set(['pub-feline-maldonado-moreno-2023-pima', 'pub-feline-barfield-adamantos-2011-transfusions', 'pub-feline-rebel-2002-cerebral-ischaemia', 'pub-feline-rebel-2003-cerebrovascular-response', 'pub-feline-taylor-2021-isfm-guidelines', 'pub-feline-crystal-1999-no-matching-donor', 'pub-feline-nolte-1999-acetaminophen'])|malaria_ids|{'pub-pmid-28800876'}|precision_ids
 assert oxy_ids <= {r['id'] for r in RECORDS}
-assert len(ALL_RECORDS)==737 and len(RECORDS)==689
+assert len(ALL_RECORDS)==749 and len(RECORDS)==701
 assert all(r['provenance'][0]['source']=='Approved scientific additions' for r in RECORDS if r['id'] in oxy_ids)
 assert all(not r['evidence'].startswith('Human clinical') for r in VIEWS['human'] if r['id'] in oxy_ids)
 oxy_page=(BASE/'veterinary/Vet-03-publication-BHOC-Oxyglobin.html').read_text()
@@ -234,7 +238,7 @@ assert len(nielsen)==1 and nielsen[0]['products']==[]
 assert {k for k,v in VIEWS.items() if nielsen[0] in v}=={'all','human','oxygen','related'}
 assert 'data-catalogue="related|oxygen"' in combined
 assert (ROOT/nielsen[0]['evidenceBrief'].strip('/')/'index.html').is_file()
-assert publication_counter()['displayedTotal']==malaria_release['displayedCounter']+1
-assert len(RECORDS)==malaria_release['publicRecords']+1
+assert publication_counter()['displayedTotal']==malaria_release['displayedCounter']+1+len(precision_ids)
+assert len(RECORDS)==malaria_release['publicRecords']+1+len(precision_ids)
 second=Page((BASE/'science/page/2/index.html').read_text())
 assert [a['id'] for a in second.records]==[a['id'] for a in embedded.records]

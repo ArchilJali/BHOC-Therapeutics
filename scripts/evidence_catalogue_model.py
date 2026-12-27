@@ -60,6 +60,7 @@ def products(r):
     return result
 
 sources={
+ 'External oxygenation literature':{str(r['id']):r for r in read('catalogues/data/precision-oxygenation-20261227.json')['records']},
  'Human Use':{str(r['id']):r for r in read('human/BHOC-Human-publications.json')},
  'Transplant':{str(r['id']):r for r in read('transplant/Transplant-publications.json')},
  'Veterinary base':{str(r['id']):r for r in read('veterinary/Vet-publications.json')},
@@ -149,7 +150,8 @@ def count_reconciliation():
              ('Additional Master Catalogue records',{'Master Catalogue'}),
              ('Related transplantation studies',{'transplant/related/data/related-evidence.json','transplant/Transplant-relevant-evidence.json'}),
              ('Additional Oxygen Master records',{'Oxygen Master'}),
-             ('User-approved scientific additions',{'Approved scientific additions'})]
+             ('User-approved scientific additions',{'Approved scientific additions'}),
+             ('External oxygenation literature',{'External oxygenation literature'})]
     seen=set(); additions=[]
     for label,names in cohorts:
         ids=sorted(r['id'] for r in RECORDS if r['id'] not in seen and any(p['source'] in names for p in r['provenance']))

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-12",
+  "checked": "2026-12-27",
   "originalSourceRows": 475,
   "originalSourceCounts": {
     "Veterinary base": 236,
@@ -8,12 +8,12 @@
   },
   "originalDistinctRecords": 334,
   "originalRepeatedOccurrences": 141,
-  "netAddedRecords": 355,
-  "publicRecords": 689,
+  "netAddedRecords": 367,
+  "publicRecords": 701,
   "catalogues": {
     "product": 208,
     "oxygen": 248,
-    "related": 234
+    "related": 246
   },
   "sourceOccurrences": {
     "Oxygen Master": 243,
@@ -24,7 +24,8 @@
     "Master Catalogue": 414,
     "Veterinary base": 236,
     "Approved scientific additions": 79,
-    "Veterinary curated additions": 3
+    "Veterinary curated additions": 3,
+    "External oxygenation literature": 12
   },
   "cohorts": [
     {
@@ -750,6 +751,24 @@
         "pub-vadapalli-goldman-popel-2002",
         "pub-zambelli-2006-babesiosis-presentation",
         "pub-zambelli-2007-babesiosis-dissertation"
+      ]
+    },
+    {
+      "label": "External oxygenation literature",
+      "records": 12,
+      "recordIds": [
+        "pub-pmid-22238040",
+        "pub-pmid-23263574",
+        "pub-pmid-31613432",
+        "pub-pmid-33175276",
+        "pub-pmid-36278971",
+        "pub-pmid-38501205",
+        "pub-pmid-38619625",
+        "pub-pmid-38668955",
+        "pub-pmid-39875948",
+        "pub-pmid-40501321",
+        "pub-pmid-41661051",
+        "pub-pmid-41893026"
       ]
     }
   ],

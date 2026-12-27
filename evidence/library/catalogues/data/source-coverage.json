@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-12",
+  "checked": "2026-12-27",
   "sources": [
     {
       "source": "Master Catalogue",
@@ -54,6 +54,12 @@
       "rows": 79,
       "retainedRows": 79,
       "missingRows": 0
+    },
+    {
+      "source": "External oxygenation literature",
+      "rows": 12,
+      "retainedRows": 12,
+      "missingRows": 0
     }
   ],
   "workbooks": [
@@ -74,17 +80,17 @@
       "missingRows": 0
     }
   ],
-  "sourceOccurrences": 1229,
-  "retainedRecordsIncludingFragments": 737,
+  "sourceOccurrences": 1241,
+  "retainedRecordsIncludingFragments": 749,
   "repeatedSourceOccurrences": 492,
   "incompleteSourceFragments": 48,
-  "publicRecords": 689,
+  "publicRecords": 701,
   "catalogues": {
     "oxygen": 248,
-    "related": 234,
+    "related": 246,
     "product": 208
   },
   "missingSourceRows": 0,
-  "calculation": "1229 source occurrences - 492 repeated occurrences - 48 incomplete fragments = 689 public records",
+  "calculation": "1241 source occurrences - 492 repeated occurrences - 48 incomplete fragments = 701 public records",
   "note": "This verifies coverage of the supplied files. It does not claim that this collection contains every publication in the scientific literature. The Nielsen review appears in two catalogues under one publication ID."
 }
