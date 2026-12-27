@@ -6,7 +6,7 @@
 
   const HOME = 'https://bhoctherapeutics.com/';
   const LIBRARY = '/evidence/library/';
-  const releaseSummary = 'First published 20 Aug 2026 · 107 updates · Last updated 12 Dec 2026 · Version 26.12.12';
+  const releaseSummary = 'First published 20 Aug 2026 · 108 updates · Last updated 27 Dec 2026 · Version 26.12.27';
   const routes = [
     {name: 'BHOC', href: '/bhoc/', path: '/bhoc/'},
     {name: 'Science', href: '/science/', path: '/science/'},
@@ -206,7 +206,7 @@
           </div>
           <div><strong>Science</strong><a href="/science/">Overview</a><a href="/topics/">Research topics</a><a href="/evidence/library/historical-sources/">Historical Sources</a><a href="/evidence/library/science/">Evidence &amp; Publications</a><a href="/science/">How It Works</a><a href="/evidence/library/concepts-hypotheses/">Concepts & Hypotheses ↗</a></div>
           <div><strong>Technology</strong><a href="/technology/">BHOC Platform</a><a href="/technology/">Design Principles</a></div>
-          <div><strong>Applications</strong><a href="/applications/">Clinical Contexts</a><a href="https://bhocvet.com/">BHOC Veterinary</a></div>
+          <div><strong>Applications</strong><a href="/applications/#precision-oxygenation">Precision Oxygenation in Healthcare</a><a href="/applications/">Clinical Contexts</a><a href="https://bhocvet.com/">BHOC Veterinary</a></div>
           <div><strong>Company</strong><a href="/#company">About</a><a href="/news/">News</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Notice</a></div>
           <div><strong>Investors & Partners</strong><a href="/partners/">Overview</a><a href="/partners/">Resources</a></div>
         </div>
