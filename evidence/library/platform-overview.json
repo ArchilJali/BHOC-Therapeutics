@@ -1,8 +1,8 @@
 {
   "publicationCounter": {
     "baseline": 962,
-    "newPublications": 46,
-    "displayedTotal": 1008,
+    "newPublications": 58,
+    "displayedTotal": 1020,
     "newRecordIds": [
       "pub-doi-10-1136-inpract-27-8-399",
       "pub-feline-barfield-adamantos-2011-transfusions",
@@ -49,19 +49,31 @@
       "pub-pmid-40950573",
       "pub-pmid-42376265",
       "pub-zambelli-2006-babesiosis-presentation",
-      "pub-zambelli-2007-babesiosis-dissertation"
+      "pub-zambelli-2007-babesiosis-dissertation",
+      "pub-pmid-41893026",
+      "pub-pmid-41661051",
+      "pub-pmid-39875948",
+      "pub-pmid-40501321",
+      "pub-pmid-38501205",
+      "pub-pmid-38668955",
+      "pub-pmid-38619625",
+      "pub-pmid-36278971",
+      "pub-pmid-33175276",
+      "pub-pmid-31613432",
+      "pub-pmid-23263574",
+      "pub-pmid-22238040"
     ]
   },
   "collectionTotals": {
-    "entries": 1050,
+    "entries": 1062,
     "collections": {
       "transplant": 65,
       "human": 199,
       "veterinary": 304,
       "oxygen": 248,
-      "related": 234
+      "related": 246
     },
-    "distinctRecordsInFiveCollections": 680,
+    "distinctRecordsInFiveCollections": 692,
     "repeatedPlacements": 370,
     "additionalProductRecordIds": [
       "pub-0fcfeb0c713c",
@@ -74,18 +86,18 @@
       "pub-e31201f2d3fc",
       "pub-fa6f61740148"
     ],
-    "distinctRecordsInFullLibrary": 689
+    "distinctRecordsInFullLibrary": 701
   },
-  "snapshot": "2026-12-12",
-  "uniquePublications": 689,
+  "snapshot": "2026-12-27",
+  "uniquePublications": 701,
   "hubPlacements": 568,
   "evidenceHubs": 3,
   "indexedAuthorInstitutions": 187,
-  "normalizedJournalLabels": 227,
+  "normalizedJournalLabels": 231,
   "catalogues": {
     "product": 208,
     "oxygen": 248,
-    "related": 234
+    "related": 246
   },
   "hubs": {
     "veterinary": 304,

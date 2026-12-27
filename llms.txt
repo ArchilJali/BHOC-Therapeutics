@@ -6,6 +6,11 @@ This site provides scientific and educational research information. BHOC develop
 
 ## Research and evidence
 
+- [Precision Oxygenation in Healthcare](https://bhoctherapeutics.com/applications/) explores oxygen delivery, perfusion, diffusion and cellular utilization.
+- [Human Healthcare](https://bhoctherapeutics.com/applications/#human-healthcare)
+- [Animal Healthcare at BHOC Veterinary](https://bhocvet.com/)
+- [Independent literature on precision oxygenation](https://bhoctherapeutics.com/evidence/library/catalogues/?catalogue=related&q=Precision%20Oxygenation%20in%20Healthcare)
+
 - [Hematology and transfusion medicine](https://bhoctherapeutics.com/science/)
 - [Red blood cell transfusion and hemoglobin dose](https://bhoctherapeutics.com/science/rbc-unit-hemoglobin-dose-variability.html)
 - [Donor blood and blood supply](https://bhoctherapeutics.com/applications/donor-blood-availability/)
