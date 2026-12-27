@@ -1,0 +1,222 @@
+{
+  "updated": "2026-12-27",
+  "scope": "External bibliography only. Pending review for use as BHOC evidence.",
+  "records": [
+    {
+      "pmid": "41893026",
+      "doi": "10.3390/jpm16030158",
+      "title": "Precision Oxygen Therapy in the Intensive Care Unit: Matching Oxygen Exposure to Patient Phenotypes",
+      "year": "2026",
+      "authors": "Botello Jaimes JJ, Turriago Castañeda AK, Montoya-Quintero KF, Galván Barrios J",
+      "journal": "Journal of Personalized Medicine",
+      "topics": [
+        "Precision Oxygenation in Healthcare",
+        "Patient phenotypes and oxygen exposure in intensive care"
+      ],
+      "id": "41893026",
+      "direction": "Physiology",
+      "evidenceType": "Review",
+      "evidenceGroup": "Review",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/41893026/",
+      "approval": "External literature. Approved for bibliographic listing only. Pending review for use as BHOC evidence."
+    },
+    {
+      "pmid": "41661051",
+      "doi": "10.1097/CCM.0000000000007031",
+      "title": "Conservative Oxygen Targets in Mechanically Ventilated Patients (OXY-BREATHES): A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+      "year": "2026",
+      "authors": "Nguyen N, Tran NB, Alves de Barros E Lyra N, et al.",
+      "journal": "Critical Care Medicine",
+      "topics": [
+        "Precision Oxygenation in Healthcare",
+        "OXY-BREATHES · Conservative oxygen targets during mechanical ventilation"
+      ],
+      "id": "41661051",
+      "direction": "Physiology",
+      "evidenceType": "Systematic review and meta-analysis",
+      "evidenceGroup": "Systematic review and meta-analysis",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/41661051/",
+      "approval": "External literature. Approved for bibliographic listing only. Pending review for use as BHOC evidence."
+    },
+    {
+      "pmid": "39875948",
+      "doi": "10.1186/s13054-025-05254-5",
+      "title": "Heterogeneity of treatment effect: the case for individualising oxygen therapy in critically ill patients",
+      "year": "2025",
+      "authors": "Martin DS, Grocott MPW",
+      "journal": "Critical Care",
+      "topics": [
+        "Precision Oxygenation in Healthcare",
+        "Individual oxygen requirements and treatment heterogeneity"
+      ],
+      "id": "39875948",
+      "direction": "Physiology",
+      "evidenceType": "Commentary",
+      "evidenceGroup": "Commentary",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/39875948/",
+      "approval": "External literature. Approved for bibliographic listing only. Pending review for use as BHOC evidence."
+    },
+    {
+      "pmid": "40501321",
+      "doi": "10.1001/jama.2025.9663",
+      "title": "Conservative Oxygen Therapy in Mechanically Ventilated Critically Ill Adult Patients: The UK-ROX Randomized Clinical Trial",
+      "year": "2025",
+      "authors": "UK-ROX Investigators",
+      "journal": "JAMA",
+      "topics": [
+        "Precision Oxygenation in Healthcare",
+        "UK-ROX · Supplemental oxygen exposure in mechanically ventilated adults"
+      ],
+      "id": "40501321",
+      "direction": "Physiology",
+      "evidenceType": "Randomized clinical trial",
+      "evidenceGroup": "Randomized clinical trial",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/40501321/",
+      "approval": "External literature. Approved for bibliographic listing only. Pending review for use as BHOC evidence."
+    },
+    {
+      "pmid": "38501205",
+      "doi": "10.1001/jama.2024.2933",
+      "title": "Individualized Treatment Effects of Oxygen Targets in Mechanically Ventilated Critically Ill Adults",
+      "year": "2024",
+      "authors": "Buell KG, Spicer AB, Casey JD, et al.",
+      "journal": "JAMA",
+      "topics": [
+        "Precision Oxygenation in Healthcare",
+        "Individualized oxygen targets in critically ill adults"
+      ],
+      "id": "38501205",
+      "direction": "Physiology",
+      "evidenceType": "Secondary analysis",
+      "evidenceGroup": "Secondary analysis",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/38501205/",
+      "approval": "External literature. Approved for bibliographic listing only. Pending review for use as BHOC evidence."
+    },
+    {
+      "pmid": "38668955",
+      "doi": "10.1186/s13613-024-01300-7",
+      "title": "Conservative versus liberal oxygen therapy for intensive care unit patients: meta-analysis of randomized controlled trials",
+      "year": "2024",
+      "authors": "Li XY, Dai B, Hou HJ, et al.",
+      "journal": "Annals of Intensive Care",
+      "topics": [
+        "Precision Oxygenation in Healthcare",
+        "Conservative and liberal oxygen therapy in intensive care"
+      ],
+      "id": "38668955",
+      "direction": "Physiology",
+      "evidenceType": "Meta-analysis",
+      "evidenceGroup": "Meta-analysis",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/38668955/",
+      "approval": "External literature. Approved for bibliographic listing only. Pending review for use as BHOC evidence."
+    },
+    {
+      "pmid": "38619625",
+      "doi": "10.1186/s40635-024-00619-6",
+      "title": "Hyperoxemia and hypoxemia impair cellular oxygenation: a study in healthy volunteers",
+      "year": "2024",
+      "authors": "Hilderink BN, et al.",
+      "journal": "Intensive Care Medicine Experimental",
+      "topics": [
+        "Precision Oxygenation in Healthcare",
+        "Cellular oxygenation during hyperoxemia and hypoxemia"
+      ],
+      "id": "38619625",
+      "direction": "Physiology",
+      "evidenceType": "Healthy volunteer study",
+      "evidenceGroup": "Healthy volunteer study",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/38619625/",
+      "approval": "External literature. Approved for bibliographic listing only. Pending review for use as BHOC evidence."
+    },
+    {
+      "pmid": "36278971",
+      "doi": "10.1056/NEJMoa2208415",
+      "title": "Oxygen-Saturation Targets for Critically Ill Adults Receiving Mechanical Ventilation",
+      "year": "2022",
+      "authors": "Semler MW, et al. (PILOT Investigators and the Pragmatic Critical Care Research Group)",
+      "journal": "New England Journal of Medicine",
+      "topics": [
+        "Precision Oxygenation in Healthcare",
+        "PILOT · Oxygen saturation targets during mechanical ventilation"
+      ],
+      "id": "36278971",
+      "direction": "Physiology",
+      "evidenceType": "Randomized trial",
+      "evidenceGroup": "Randomized trial",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/36278971/",
+      "approval": "External literature. Approved for bibliographic listing only. Pending review for use as BHOC evidence."
+    },
+    {
+      "pmid": "33175276",
+      "doi": "10.1007/s00134-020-06283-0",
+      "title": "Mechanical ventilation in patients with acute brain injury: recommendations of the European Society of Intensive Care Medicine consensus",
+      "year": "2020",
+      "authors": "Robba C, et al.",
+      "journal": "Intensive Care Medicine",
+      "topics": [
+        "Precision Oxygenation in Healthcare",
+        "ESICM · Organ-specific oxygenation in acute brain injury"
+      ],
+      "id": "33175276",
+      "direction": "Physiology",
+      "evidenceType": "Consensus recommendations",
+      "evidenceGroup": "Consensus recommendations",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/33175276/",
+      "approval": "External literature. Approved for bibliographic listing only. Pending review for use as BHOC evidence."
+    },
+    {
+      "pmid": "31613432",
+      "doi": "10.1056/NEJMoa1903297",
+      "title": "Conservative Oxygen Therapy during Mechanical Ventilation in the ICU",
+      "year": "2020",
+      "authors": "ICU-ROX Investigators and the Australian and New Zealand Intensive Care Society Clinical Trials Group",
+      "journal": "New England Journal of Medicine",
+      "topics": [
+        "Precision Oxygenation in Healthcare",
+        "ICU-ROX · Conservative oxygen therapy during mechanical ventilation"
+      ],
+      "id": "31613432",
+      "direction": "Physiology",
+      "evidenceType": "Randomized trial",
+      "evidenceGroup": "Randomized trial",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/31613432/",
+      "approval": "External literature. Approved for bibliographic listing only. Pending review for use as BHOC evidence."
+    },
+    {
+      "pmid": "23263574",
+      "doi": "10.1097/CCM.0b013e31826a44f6",
+      "title": "Oxygen therapy in critical illness: precise control of arterial oxygenation and permissive hypoxemia",
+      "year": "2013",
+      "authors": "Martin DS, Grocott MPW",
+      "journal": "Critical Care Medicine",
+      "topics": [
+        "Precision Oxygenation in Healthcare",
+        "Arterial oxygenation and permissive hypoxemia"
+      ],
+      "id": "23263574",
+      "direction": "Physiology",
+      "evidenceType": "Review",
+      "evidenceGroup": "Review",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/23263574/",
+      "approval": "External literature. Approved for bibliographic listing only. Pending review for use as BHOC evidence."
+    },
+    {
+      "pmid": "22238040",
+      "doi": "10.1002/msj.21284",
+      "title": "Impact of red blood cell transfusion on global and regional measures of oxygenation",
+      "year": "2012",
+      "authors": "Roberson RS, Bennett-Guerrero E",
+      "journal": "Mount Sinai Journal of Medicine",
+      "topics": [
+        "Precision Oxygenation in Healthcare",
+        "Red blood cell transfusion, functional hematology and regional tissue oxygenation"
+      ],
+      "id": "22238040",
+      "direction": "Physiology",
+      "evidenceType": "Review",
+      "evidenceGroup": "Review",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/22238040/",
+      "approval": "External literature. Approved for bibliographic listing only. Pending review for use as BHOC evidence."
+    }
+  ]
+}

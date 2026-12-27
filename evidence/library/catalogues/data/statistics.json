@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-27",
   "total": {
-    "records": 689,
+    "records": 701,
     "groups": 11,
     "institutions": 187,
-    "journals": 227,
+    "journals": 231,
     "groupField": "speciesGroups",
     "groupLabel": "Species / model groups"
   },
@@ -26,10 +26,10 @@
       "groupLabel": "Species / model groups"
     },
     "related": {
-      "records": 234,
+      "records": 246,
       "groups": 9,
       "institutions": 97,
-      "journals": 137,
+      "journals": 143,
       "groupField": "speciesGroups",
       "groupLabel": "Species / model groups"
     },
@@ -58,25 +58,25 @@
       "groupLabel": "Organ groups"
     },
     "all": {
-      "records": 689,
+      "records": 701,
       "groups": 11,
       "institutions": 187,
-      "journals": 227,
+      "journals": 231,
       "groupField": "speciesGroups",
       "groupLabel": "Species / model groups"
     }
   },
-  "publicRecords": 689,
+  "publicRecords": 701,
   "collectionTotals": {
-    "entries": 1050,
+    "entries": 1062,
     "collections": {
       "transplant": 65,
       "human": 199,
       "veterinary": 304,
       "oxygen": 248,
-      "related": 234
+      "related": 246
     },
-    "distinctRecordsInFiveCollections": 680,
+    "distinctRecordsInFiveCollections": 692,
     "repeatedPlacements": 370,
     "additionalProductRecordIds": [
       "pub-0fcfeb0c713c",
@@ -89,12 +89,12 @@
       "pub-e31201f2d3fc",
       "pub-fa6f61740148"
     ],
-    "distinctRecordsInFullLibrary": 689
+    "distinctRecordsInFullLibrary": 701
   },
   "publicationCounter": {
     "baseline": 962,
-    "newPublications": 46,
-    "displayedTotal": 1008,
+    "newPublications": 58,
+    "displayedTotal": 1020,
     "newRecordIds": [
       "pub-doi-10-1136-inpract-27-8-399",
       "pub-feline-barfield-adamantos-2011-transfusions",
@@ -123,22 +123,34 @@
       "pub-pmid-20193889",
       "pub-pmid-21057038",
       "pub-pmid-21356382",
+      "pub-pmid-22238040",
       "pub-pmid-23016811",
+      "pub-pmid-23263574",
       "pub-pmid-24612155",
       "pub-pmid-24773100",
       "pub-pmid-27471729",
       "pub-pmid-28404245",
       "pub-pmid-28800876",
+      "pub-pmid-31613432",
+      "pub-pmid-33175276",
       "pub-pmid-33872358",
       "pub-pmid-34626100",
       "pub-pmid-34672363",
       "pub-pmid-35883821",
+      "pub-pmid-36278971",
       "pub-pmid-36837597",
       "pub-pmid-3740627",
+      "pub-pmid-38501205",
+      "pub-pmid-38619625",
+      "pub-pmid-38668955",
       "pub-pmid-38815289",
       "pub-pmid-39407836",
       "pub-pmid-39748550",
+      "pub-pmid-39875948",
+      "pub-pmid-40501321",
       "pub-pmid-40950573",
+      "pub-pmid-41661051",
+      "pub-pmid-41893026",
       "pub-pmid-42376265",
       "pub-zambelli-2006-babesiosis-presentation",
       "pub-zambelli-2007-babesiosis-dissertation"

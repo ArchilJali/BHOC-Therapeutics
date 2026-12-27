@@ -1,8 +1,8 @@
 {
-  "checked": "2026-12-12",
+  "checked": "2026-12-27",
   "scope": "All public catalogue source links. PubMed and DOI identifiers matched to source titles; other destinations checked by HTTP response and page title. Metadata validation does not guarantee unrestricted publisher full-text access.",
-  "publicRecords": 689,
-  "uniqueUrlsChecked": 1009,
+  "publicRecords": 701,
+  "uniqueUrlsChecked": 1033,
   "states": {
     "matched": 991,
     "access-limited": 10,
@@ -11,7 +11,7 @@
     "collection-doi-removed": 1,
     "unverified-document-removed": 1,
     "matched-original-title": 1,
-    "matched-indexed-primary-metadata": 1
+    "matched-indexed-primary-metadata": 25
   },
   "records": {
     "pub-cd13a0e8b8c2": {
@@ -11003,6 +11003,270 @@
           "method": "PMID, DOI, authors and title matched to PubMed. Abstract reviewed.",
           "sourceTitle": "The Effects of Red Blood Cell Transfusion on Tissue Oxygenation and the Microcirculation in the Intensive Care Unit: A Systematic Review",
           "checked": "2026-12-12"
+        }
+      ]
+    },
+    "pub-pmid-41893026": {
+      "publicLinks": [
+        "https://pubmed.ncbi.nlm.nih.gov/41893026/",
+        "https://doi.org/10.3390/jpm16030158"
+      ],
+      "checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41893026/",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Precision Oxygen Therapy in the Intensive Care Unit: Matching Oxygen Exposure to Patient Phenotypes",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://doi.org/10.3390/jpm16030158",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Precision Oxygen Therapy in the Intensive Care Unit: Matching Oxygen Exposure to Patient Phenotypes",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    "pub-pmid-41661051": {
+      "publicLinks": [
+        "https://pubmed.ncbi.nlm.nih.gov/41661051/",
+        "https://doi.org/10.1097/CCM.0000000000007031"
+      ],
+      "checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41661051/",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Conservative Oxygen Targets in Mechanically Ventilated Patients (OXY-BREATHES): A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://doi.org/10.1097/CCM.0000000000007031",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Conservative Oxygen Targets in Mechanically Ventilated Patients (OXY-BREATHES): A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    "pub-pmid-39875948": {
+      "publicLinks": [
+        "https://pubmed.ncbi.nlm.nih.gov/39875948/",
+        "https://doi.org/10.1186/s13054-025-05254-5"
+      ],
+      "checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39875948/",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Heterogeneity of treatment effect: the case for individualising oxygen therapy in critically ill patients",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://doi.org/10.1186/s13054-025-05254-5",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Heterogeneity of treatment effect: the case for individualising oxygen therapy in critically ill patients",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    "pub-pmid-40501321": {
+      "publicLinks": [
+        "https://pubmed.ncbi.nlm.nih.gov/40501321/",
+        "https://doi.org/10.1001/jama.2025.9663"
+      ],
+      "checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40501321/",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Conservative Oxygen Therapy in Mechanically Ventilated Critically Ill Adult Patients: The UK-ROX Randomized Clinical Trial",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://doi.org/10.1001/jama.2025.9663",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Conservative Oxygen Therapy in Mechanically Ventilated Critically Ill Adult Patients: The UK-ROX Randomized Clinical Trial",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    "pub-pmid-38501205": {
+      "publicLinks": [
+        "https://pubmed.ncbi.nlm.nih.gov/38501205/",
+        "https://doi.org/10.1001/jama.2024.2933"
+      ],
+      "checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38501205/",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Individualized Treatment Effects of Oxygen Targets in Mechanically Ventilated Critically Ill Adults",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://doi.org/10.1001/jama.2024.2933",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Individualized Treatment Effects of Oxygen Targets in Mechanically Ventilated Critically Ill Adults",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    "pub-pmid-38668955": {
+      "publicLinks": [
+        "https://pubmed.ncbi.nlm.nih.gov/38668955/",
+        "https://doi.org/10.1186/s13613-024-01300-7"
+      ],
+      "checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38668955/",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Conservative versus liberal oxygen therapy for intensive care unit patients: meta-analysis of randomized controlled trials",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://doi.org/10.1186/s13613-024-01300-7",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Conservative versus liberal oxygen therapy for intensive care unit patients: meta-analysis of randomized controlled trials",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    "pub-pmid-38619625": {
+      "publicLinks": [
+        "https://pubmed.ncbi.nlm.nih.gov/38619625/",
+        "https://doi.org/10.1186/s40635-024-00619-6"
+      ],
+      "checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38619625/",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Hyperoxemia and hypoxemia impair cellular oxygenation: a study in healthy volunteers",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://doi.org/10.1186/s40635-024-00619-6",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Hyperoxemia and hypoxemia impair cellular oxygenation: a study in healthy volunteers",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    "pub-pmid-36278971": {
+      "publicLinks": [
+        "https://pubmed.ncbi.nlm.nih.gov/36278971/",
+        "https://doi.org/10.1056/NEJMoa2208415"
+      ],
+      "checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36278971/",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Oxygen-Saturation Targets for Critically Ill Adults Receiving Mechanical Ventilation",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://doi.org/10.1056/NEJMoa2208415",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Oxygen-Saturation Targets for Critically Ill Adults Receiving Mechanical Ventilation",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    "pub-pmid-33175276": {
+      "publicLinks": [
+        "https://pubmed.ncbi.nlm.nih.gov/33175276/",
+        "https://doi.org/10.1007/s00134-020-06283-0"
+      ],
+      "checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33175276/",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Mechanical ventilation in patients with acute brain injury: recommendations of the European Society of Intensive Care Medicine consensus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://doi.org/10.1007/s00134-020-06283-0",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Mechanical ventilation in patients with acute brain injury: recommendations of the European Society of Intensive Care Medicine consensus",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    "pub-pmid-31613432": {
+      "publicLinks": [
+        "https://pubmed.ncbi.nlm.nih.gov/31613432/",
+        "https://doi.org/10.1056/NEJMoa1903297"
+      ],
+      "checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31613432/",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Conservative Oxygen Therapy during Mechanical Ventilation in the ICU",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://doi.org/10.1056/NEJMoa1903297",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Conservative Oxygen Therapy during Mechanical Ventilation in the ICU",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    "pub-pmid-23263574": {
+      "publicLinks": [
+        "https://pubmed.ncbi.nlm.nih.gov/23263574/",
+        "https://doi.org/10.1097/CCM.0b013e31826a44f6"
+      ],
+      "checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23263574/",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Oxygen therapy in critical illness: precise control of arterial oxygenation and permissive hypoxemia",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://doi.org/10.1097/CCM.0b013e31826a44f6",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Oxygen therapy in critical illness: precise control of arterial oxygenation and permissive hypoxemia",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    "pub-pmid-22238040": {
+      "publicLinks": [
+        "https://pubmed.ncbi.nlm.nih.gov/22238040/",
+        "https://doi.org/10.1002/msj.21284"
+      ],
+      "checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22238040/",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Impact of red blood cell transfusion on global and regional measures of oxygenation",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://doi.org/10.1002/msj.21284",
+          "state": "matched-indexed-primary-metadata",
+          "method": "Title, PMID and DOI matched against indexed PubMed metadata. Author screening via Source Guard.",
+          "sourceTitle": "Impact of red blood cell transfusion on global and regional measures of oxygenation",
+          "checked": "2026-12-27"
         }
       ]
     }
