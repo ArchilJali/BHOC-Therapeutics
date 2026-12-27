@@ -6,13 +6,13 @@
 
   const HOME = 'https://bhoctherapeutics.com/';
   const LIBRARY = '/evidence/library/';
-  const releaseSummary = 'First published 20 Aug 2026 · 109 updates · Last updated 27 Dec 2026 · Version 26.12.27.1';
+  const releaseSummary = 'First published 20 Aug 2026 · 110 updates · Last updated 27 Dec 2026 · Version 26.12.27.2';
   const routes = [
     {name: 'BHOC', href: '/bhoc/', path: '/bhoc/'},
     {name: 'Science', href: '/science/', path: '/science/'},
     {name: 'Technology', href: '/technology/', path: '/technology/'},
     {name: 'Applications', href: '/applications/', path: '/applications/'},
-    {name: 'Evidence', href: '/evidence/library/catalogues/', path: '/evidence/'},
+    {name: 'Search Evidence', href: '/evidence/library/catalogues/', path: '/evidence/'},
     {name: 'Concepts & Hypotheses', href: '/evidence/library/concepts-hypotheses/', path: '/evidence/library/concepts-hypotheses/'},
     {name: 'News', href: '/news/', path: '/news/'},
     {name: 'Company', href: '/#company', path: '/#company'},
@@ -48,7 +48,7 @@
         add('SCA / SCD', LIBRARY + 'clinical/sickle-cell-matched-blood-oxygen-delivery.html');
       }
     } else if (pagePath.startsWith('/evidence/')) {
-      add('Evidence', LIBRARY);
+      add('Evidence Library', LIBRARY);
       if (pagePath.startsWith(LIBRARY)) {
         const branch = pagePath.slice(LIBRARY.length).split('/')[0];
         const branches = {
@@ -131,8 +131,8 @@
       <div class="bhoc-shell-wrap bhoc-shell-utility-inner">
         <div class="bhoc-shell-utility-intro"><span>Understand BHOC</span><a href="/bhoc/">BHOC - What It Really Is. <b>Why It Exists. →</b></a></div>
         <div class="bhoc-shell-utility-network" role="group" aria-label="BHOC websites">
-          <a href="/evidence/library/">Scientific Evidence Hub ↗</a>
-          <a href="/evidence/library/historical-sources/">Historical Sources</a>
+          <a href="/evidence/library/">Evidence Library</a>
+          <a href="/site-map/" style="color:white;background:#173d72;border-color:#173d72;font-weight:750">Site Map</a>
           <a href="https://bhocvet.com/">BHOC Veterinary ↗</a>
           <a href="https://bhoctransplant.com/">BHOC Transplant ↗</a>
         </div>
@@ -210,7 +210,7 @@
           <div><strong>Company</strong><a href="/site-map/">Visual site map</a><a href="/#company">About</a><a href="/news/">News</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Notice</a></div>
           <div><strong>Investors & Partners</strong><a href="/partners/">Overview</a><a href="/contact/">Contact the team</a></div>
         </div>
-        <div class="bhoc-shell-footer-bottom">${releaseSummary} · <a href="https://bhocvet.com/">BHOC Veterinary</a> · <a href="https://bhoctherapeutics.com/evidence/library/">BHOC Information Hub</a><br>Scientific and educational website in development. References to Oxyglobin, Hemopure, HBOC and other third-party technologies are provided for scientific and historical context and do not imply ownership, affiliation or approved indications. © 2026 BHOC Therapeutics.</div>
+        <div class="bhoc-shell-footer-bottom">${releaseSummary} · <a href="https://bhocvet.com/">BHOC Veterinary</a> · <a href="https://bhoctherapeutics.com/evidence/library/">Evidence Library</a><br>Scientific and educational website in development. References to Oxyglobin, Hemopure, HBOC and other third-party technologies are provided for scientific and historical context and do not imply ownership, affiliation or approved indications. © 2026 BHOC Therapeutics.</div>
       </div>`;
     return footer;
   }
@@ -257,6 +257,20 @@
         notes.append(copy);
       }
       document.body.append(notes);
+    }
+    if (pagePath === '/bhoc/precision-oxygen-therapeutics/') {
+      for (const link of document.querySelectorAll('a[href="#point-8"]')) {
+        link.textContent = 'Conclusion · Precision Oxygen Therapeutics';
+      }
+      const conclusion = document.getElementById('point-8');
+      if (conclusion) {
+        const returnLinks = document.createElement('nav');
+        returnLinks.setAttribute('aria-label', 'Chapter 13 navigation');
+        returnLinks.style.cssText = 'display:flex;flex-wrap:wrap;gap:12px 22px;border-top:1px solid #d0dfef;padding:18px 0;margin-top:16px;font:700 15px/1.55 system-ui';
+        returnLinks.append(makeLink('/bhoc/#precision-oxygen', '← Understand BHOC · Topic 13 on the map'),
+          makeLink('/bhoc/precision-oxygen-therapeutics/', 'Chapter 13 · Read from the start ↑'));
+        conclusion.after(returnLinks);
+      }
     }
     document.body.append(buildFooter());
     document.body.classList.add('bhoc-shell-ready');
