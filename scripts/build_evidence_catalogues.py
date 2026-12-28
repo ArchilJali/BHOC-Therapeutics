@@ -71,7 +71,7 @@ def metric_html(kind, live=False):
         rows=list({r['id']:r for k in APP_LABELS for r in VIEWS[k]}.values())
         s=stats(rows)
         s['records']=sum(STATS[k]['records'] for k in APP_LABELS)
-    if kind=='all':s['records']=collection_totals()['entries']
+    if kind=='all':s['records']=publication_counter()['displayedTotal']
     labels={'records':'Library Entries' if kind=='all' else 'Publication records','groups':s['groupLabel'],'institutions':'Author institutions','journals':'Journals'}
     items=[]
     for key,label in labels.items():
@@ -107,6 +107,8 @@ def card(r,kind):
     attrs['search']=' '.join(search)
     attrs['scope']=r['scope'];attrs['collection']='|'.join(r['collection']);attrs['topic']='|'.join(r.get('topics',[]))
     links=[]
+    if r.get('manuscriptPdf'):
+        links.append(f'<a href="{E(r["manuscriptPdf"])}" target="_blank" rel="noopener noreferrer" type="application/pdf">Read manuscript (PDF) ↗</a>')
     checked=LINK_AUDIT[r['id']]
     source_urls=checked['publicLinks']
     for u in source_urls:

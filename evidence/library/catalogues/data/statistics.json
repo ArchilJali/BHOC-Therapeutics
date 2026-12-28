@@ -94,7 +94,10 @@
   "publicationCounter": {
     "baseline": 962,
     "newPublications": 59,
-    "displayedTotal": 1021,
+    "historicalTotal": 1021,
+    "entryBaseline": 1074,
+    "uniqueAtBaseline": 701,
+    "displayedTotal": 1075,
     "newRecordIds": [
       "pub-doi-10-1136-inpract-27-8-399",
       "pub-feline-barfield-adamantos-2011-transfusions",

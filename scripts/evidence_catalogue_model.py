@@ -119,8 +119,13 @@ def publication_counter():
     counter=read('catalogues/data/publication-counter.json')
     baseline=set(counter['baselineRecordIds'])
     additions=[r['id'] for r in RECORDS if r['id'] not in baseline and not baseline.intersection(r.get('aliases',[]))]
+    # PR 149 had 1,074 library entries for 701 distinct publications.
+    # Preserve that published count and apply only the net change in unique records.
+    unique_count = len({r['id'] for r in RECORDS})
     return {'baseline':counter['baseline'],'newPublications':len(additions),
-            'displayedTotal':counter['baseline']+len(additions),'newRecordIds':sorted(additions)}
+            'historicalTotal':counter['baseline']+len(additions),
+            'entryBaseline':1074,'uniqueAtBaseline':701,
+            'displayedTotal':1074+(unique_count-701),'newRecordIds':sorted(additions)}
 
 COLLECTIONS = ['transplant', 'human', 'veterinary', 'oxygen', 'related']
 COLLECTION_LABELS = {'transplant':'Transplant', 'human':'Human', 'veterinary':'Veterinary',
