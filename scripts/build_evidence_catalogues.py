@@ -103,7 +103,7 @@ def card(r,kind):
     attrs={'year':r['year'],'application':'|'.join(r['application']),'species':'|'.join(r['speciesGroups']), 'journal':r['journalLabel'],'institution':'|'.join(r['institutions']),'product':'|'.join(r['products']), 'direction':'|'.join(r['direction']),'organ':'|'.join(r['organ']),'evidence':'|'.join(r['evidenceGroups']), 'catalogue':'|'.join(r['catalogues']),'site':'|'.join(r['sites']),'author':r['authors'],'title':r['title'], 'legacy':'|'.join(r['legacyIds'])}
     # The combined view reuses the title, author and original citation fields already in each card.
     search=[r['journal']] if combined else [r['title'],r['authors'],r['journal'],r['citation'],r['doi'],r['pmid']]
-    search.extend([r['keywords'],r['product'],*r['institutions'],*r['species'],*r.get('titleAliases',[])])
+    search.extend([*([r['book']] if r.get('book') else []),r['keywords'],r['product'],*r['institutions'],*r['species'],*r.get('titleAliases',[])])
     attrs['search']=' '.join(search)
     attrs['scope']=r['scope'];attrs['collection']='|'.join(r['collection']);attrs['topic']='|'.join(r.get('topics',[]))
     links=[]
@@ -116,16 +116,17 @@ def card(r,kind):
     if r.get('evidenceBrief'):
         links.append(f'<a href="{E(r["evidenceBrief"])}">Read the study brief →</a>')
     url=PREFIX+PATHS[r['catalogue']]+'#'+r['id']
-    details=field('Authors',r['authors'])+field('Journal',r['journalLabel'] or r['journal'])+field('Year',r['year'])+field('Species / model',', '.join(r['speciesGroups']))+field('Author institutions',', '.join(r['institutions']))+field('Evidence type','; '.join(r['evidenceGroups']) or r['evidence'])+field('DOI',r['doi'],combined)+field('PMID',r['pmid'],combined)+field('Original citation',r['citation'],combined)
+    details=field('Authors',r['authors'])+field('Book' if r.get('book') else 'Journal',r.get('book') or r['journalLabel'] or r['journal'])+field('Year',r['year'])+field('Species / model',', '.join(r['speciesGroups']))+field('Author institutions',', '.join(r['institutions']))+field('Evidence type','; '.join(r['evidenceGroups']) or r['evidence'])+field('DOI',r['doi'],combined)+field('PMID',r['pmid'],combined)+field('Original citation',r['citation'],combined)
     details+=field('Research direction','; '.join(r.get('topics',[])))
     annotation='<p class="record-summary">'+E(r.get('catalogueSummary',''))+'</p>' if r.get('catalogueSummary') else ''
+    context='<p class="record-summary">'+E(r['clinicalContext'])+'</p>' if r.get('clinicalContext') else ''
     summary_label='Summary &amp; details' if annotation else 'Record details'
     availability='' if links else '<p class="source-availability">Citation record. A verified article link or abstract is not currently available.</p>'
     note='<p class="metadata-note">Bibliographic details require source verification.</p>' if r['verification']=='Bibliographic verification required' else ''
     return f'''<article class="publication" id="{r['id']}" {' '.join('data-'+k+'="'+E(v)+'"' for k,v in attrs.items())}>
 {''.join('<span id="'+E(alias)+'"></span>' for alias in r.get('aliases',[]))}<div class="record-meta"><span>{E(r['year'] or 'Year not recorded')}</span><span>{E(' · '.join(r['speciesGroups']))}</span>{'<span>'+E(' · '.join(TITLES[k] for k in r['catalogues']))+'</span>' if kind=='all' else ''}</div>
 <h2>{E(r['title'])}</h2><p class="citation-line">{E(' · '.join(v for v in [r['authors'],r['journalLabel']] if v))}</p>
-<div class="source-links">{''.join(links)}</div>
+{context}<div class="source-links">{''.join(links)}</div>
 <details><summary>{summary_label}</summary>{annotation}{availability}{note}<dl>{details}</dl>{'<p>'+E(r['sourceReview'])+'</p>' if r['sourceReview'] else ''}{'<p>'+E('; '.join(r['notes']))+'</p>' if r['notes'] else ''}</details></article>'''
 
 def select(fid,label,placeholder='All'):

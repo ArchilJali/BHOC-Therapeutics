@@ -8,6 +8,11 @@
  const context=holder.closest('[data-view]')||document.body,prefix=context.dataset.queryPrefix||'';
  const rows=[...holder.querySelectorAll('.publication')],$=id=>document.getElementById(id);
  const normal=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const authorKey=value=>normal(value).replace(/[-‐‑–]+/g,' ').replace(/\s+/g,' ');
+ const authorMatches=(row,value)=>row.dataset.author.split(';').some(name=>{
+  const key=authorKey(name),query=authorKey(value);
+  return key.includes(query)||(key==='bing lou wong'&&query==='bing wong');
+ });
  const searchText=new Map(rows.map(row=>[row,normal([row.dataset.title,row.dataset.author,row.dataset.search,...Array.from(row.querySelectorAll('[data-search-field]'),field=>field.textContent)].join(' '))]));
  const list=(row,key)=>(row.dataset[key]||'').split('|').filter(Boolean);
  const unique=values=>new Set(values.filter(Boolean).map(normal));
@@ -49,7 +54,7 @@
   if(reset)page=1;const terms=normal($('q').value).split(/\s+/).filter(Boolean);
   if(['all','veterinary'].includes(context.dataset.view))document.querySelectorAll('[data-catalogue-filter]').forEach(link=>{if(link.dataset.catalogueFilter===$('catalogue').value)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
   if($('combined-applications'))$('combined-applications').hidden=$('catalogue').value!=='product';
-  matching=rows.filter(r=>terms.every(t=>searchText.get(r).includes(t))&&fields.every(id=>!$(id).value||($(id).value==='__other__'?!list(r,id).length:list(r,id).includes($(id).value)))&&(!$('author').value||normal(r.dataset.author).includes(normal($('author').value)))&&(!$('institution').value||($('institution').value==='__other__'?!list(r,'institution').length:normal(r.dataset.institution).includes(normal($('institution').value))))&&(!legacyScope||(legacyScope==='core'?r.dataset.scope==='core':r.dataset.scope!=='core')));
+  matching=rows.filter(r=>terms.every(t=>searchText.get(r).includes(t))&&fields.every(id=>!$(id).value||($(id).value==='__other__'?!list(r,id).length:list(r,id).includes($(id).value)))&&(!$('author').value||authorMatches(r,$('author').value))&&(!$('institution').value||($('institution').value==='__other__'?!list(r,'institution').length:normal(r.dataset.institution).includes(normal($('institution').value))))&&(!legacyScope||(legacyScope==='core'?r.dataset.scope==='core':r.dataset.scope!=='core')));
   const filtered=Boolean(terms.length||legacyScope||fields.some(id=>$(id).value)||normal($('author').value)||normal($('institution').value));
   matching.sort($('sort').value==='title'?(a,b)=>a.dataset.title.localeCompare(b.dataset.title):$('sort').value==='oldest'?(a,b)=>(Number(a.dataset.year)||9999)-(Number(b.dataset.year)||9999):(a,b)=>(Number(b.dataset.year)||0)-(Number(a.dataset.year)||0));
   const pages=Math.max(1,Math.ceil(matching.length/pageSize));page=Math.max(1,Math.min(page,pages));

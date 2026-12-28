@@ -1,9 +1,9 @@
 {
   "publicationCounter": {
     "baseline": 962,
-    "newPublications": 58,
-    "historicalTotal": 1020,
-    "displayedTotal": 1074,
+    "newPublications": 59,
+    "historicalTotal": 1021,
+    "displayedTotal": 1076,
     "newRecordIds": [
       "pub-doi-10-1136-inpract-27-8-399",
       "pub-feline-barfield-adamantos-2011-transfusions",
@@ -32,50 +32,51 @@
       "pub-pmid-20193889",
       "pub-pmid-21057038",
       "pub-pmid-21356382",
+      "pub-pmid-22238040",
       "pub-pmid-23016811",
+      "pub-pmid-23263574",
       "pub-pmid-24612155",
       "pub-pmid-24773100",
       "pub-pmid-27471729",
       "pub-pmid-28404245",
       "pub-pmid-28800876",
+      "pub-pmid-31613432",
+      "pub-pmid-33175276",
       "pub-pmid-33872358",
       "pub-pmid-34626100",
       "pub-pmid-34672363",
       "pub-pmid-35883821",
+      "pub-pmid-36278971",
       "pub-pmid-36837597",
       "pub-pmid-3740627",
+      "pub-pmid-38501205",
+      "pub-pmid-38619625",
+      "pub-pmid-38668955",
       "pub-pmid-38815289",
       "pub-pmid-39407836",
       "pub-pmid-39748550",
-      "pub-pmid-40950573",
-      "pub-pmid-42376265",
-      "pub-zambelli-2006-babesiosis-presentation",
-      "pub-zambelli-2007-babesiosis-dissertation",
-      "pub-pmid-41893026",
-      "pub-pmid-41661051",
       "pub-pmid-39875948",
       "pub-pmid-40501321",
-      "pub-pmid-38501205",
-      "pub-pmid-38668955",
-      "pub-pmid-38619625",
-      "pub-pmid-36278971",
-      "pub-pmid-33175276",
-      "pub-pmid-31613432",
-      "pub-pmid-23263574",
-      "pub-pmid-22238040"
+      "pub-pmid-40950573",
+      "pub-pmid-41661051",
+      "pub-pmid-41893026",
+      "pub-pmid-42376265",
+      "pub-yq23-han-2026",
+      "pub-zambelli-2006-babesiosis-presentation",
+      "pub-zambelli-2007-babesiosis-dissertation"
     ]
   },
   "collectionTotals": {
-    "entries": 1074,
+    "entries": 1076,
     "collections": {
       "transplant": 65,
-      "human": 211,
+      "human": 212,
       "veterinary": 304,
       "oxygen": 248,
-      "related": 246
+      "related": 247
     },
-    "distinctRecordsInFiveCollections": 692,
-    "repeatedPlacements": 382,
+    "distinctRecordsInFiveCollections": 693,
+    "repeatedPlacements": 383,
     "additionalProductRecordIds": [
       "pub-0fcfeb0c713c",
       "pub-24a6e7c41bb5",
@@ -87,26 +88,26 @@
       "pub-e31201f2d3fc",
       "pub-fa6f61740148"
     ],
-    "distinctRecordsInFullLibrary": 701
+    "distinctRecordsInFullLibrary": 702
   },
-  "snapshot": "2026-12-27",
-  "uniquePublications": 701,
-  "hubPlacements": 580,
+  "snapshot": "2026-12-28",
+  "uniquePublications": 702,
+  "hubPlacements": 581,
   "evidenceHubs": 3,
-  "indexedAuthorInstitutions": 187,
+  "indexedAuthorInstitutions": 192,
   "normalizedJournalLabels": 231,
   "catalogues": {
     "product": 208,
     "oxygen": 248,
-    "related": 246
+    "related": 247
   },
   "hubs": {
     "veterinary": 304,
-    "human": 211,
+    "human": 212,
     "transplant": 65
   },
   "notes": {
-    "counts": "Library entries count placements across the five collections. Search counts distinct record IDs. The historical total retained a fixed baseline plus new IDs.",
+    "counts": "The displayed publication counter retains the user-approved baseline and increments once per new publication. Topic catalogues are mutually exclusive; application views overlap.",
     "institutions": "Indexed author affiliations, not endorsements or confirmed study locations."
   }
 }
