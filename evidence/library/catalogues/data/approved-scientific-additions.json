@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-28",
   "approval": "User-approved literature additions. Existing approval and source-review fields are retained per publication; the Oxyglobin literature batch was approved for incorporation on 30 October 2026.",
   "records": [
     {
@@ -2787,6 +2787,34 @@
         "https://pubmed.ncbi.nlm.nih.gov/28800876/",
         "https://doi.org/10.1016/j.tmrv.2017.07.003"
       ]
+    },
+    {
+      "title": "YQ23: A New Hemoglobin-Based Oxygen Carrier in Critical Limb Ischemia: The Phase I/II Trials",
+      "year": "2026",
+      "doi": "10.1007/978-3-032-22656-3_30",
+      "pmid": "",
+      "id": "pub-yq23-han-2026",
+      "authors": "Ho-Chun Han; Fei-Chuen Tzang; Pi-Chu Liu; Sze-Hang Lau; Wing-Hon Lai; Yee-Man Lau; Kwong-Man Ng; Yee-Ki Lee; Bryan P. Yan; Chun-Ka Wong; Yingqing Feng; Ning Tan; Ji-Yan Chen; Jojo Hai; Jiangang Shen; Bing-Lou Wong; Chung-Wah Siu",
+      "journal": "",
+      "sourceUrl": "https://doi.org/10.1007/978-3-032-22656-3_30",
+      "affiliations": [
+        "Bios Biotechnology Company Limited",
+        "New Beta Innovation Limited",
+        "The University of Hong Kong",
+        "The Chinese University of Hong Kong",
+        "Guangdong General Hospital"
+      ],
+      "therapeuticAreas": [
+        "Diabetic Foot & Wound Healing"
+      ],
+      "evidenceType": "Book chapter · Phase I and Ib/IIa · Critical limb ischemia",
+      "topics": [
+        "Critical limb ischemia",
+        "Limb perfusion",
+        "Transcutaneous oxygen pressure"
+      ],
+      "catalogueSummary": "Han and colleagues describe a Phase I study in 43 healthy volunteers (NCT03802292) and a Phase Ib/IIa study in five patients with critical limb ischemia (NCT04792008). Three received YQ23 and two received placebo. The authors report exploratory changes in limb perfusion and tissue oxygenation at one month. The study was too small to establish efficacy. Its relevance to diabetic foot ulcers (DFU) is indirect. Ulcer healing was not assessed.",
+      "book": "Blood Substitutes and Oxygen Biotherapeutics"
     }
   ]
 }

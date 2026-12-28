@@ -51,8 +51,8 @@
     },
     {
       "source": "Approved scientific additions",
-      "rows": 79,
-      "retainedRows": 79,
+      "rows": 80,
+      "retainedRows": 80,
       "missingRows": 0
     },
     {
@@ -80,14 +80,14 @@
       "missingRows": 0
     }
   ],
-  "sourceOccurrences": 1241,
-  "retainedRecordsIncludingFragments": 749,
+  "sourceOccurrences": 1242,
+  "retainedRecordsIncludingFragments": 750,
   "repeatedSourceOccurrences": 492,
   "incompleteSourceFragments": 48,
-  "publicRecords": 701,
+  "publicRecords": 702,
   "catalogues": {
     "oxygen": 248,
-    "related": 246,
+    "related": 247,
     "product": 208
   },
   "missingSourceRows": 0,

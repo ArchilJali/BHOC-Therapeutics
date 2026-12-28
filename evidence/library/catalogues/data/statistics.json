@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "total": {
-    "records": 701,
+    "records": 702,
     "groups": 11,
-    "institutions": 187,
+    "institutions": 192,
     "journals": 231,
     "groupField": "speciesGroups",
     "groupLabel": "Species / model groups"
@@ -26,9 +26,9 @@
       "groupLabel": "Species / model groups"
     },
     "related": {
-      "records": 246,
+      "records": 247,
       "groups": 9,
-      "institutions": 97,
+      "institutions": 102,
       "journals": 143,
       "groupField": "speciesGroups",
       "groupLabel": "Species / model groups"
@@ -42,9 +42,9 @@
       "groupLabel": "Species / model groups"
     },
     "human": {
-      "records": 211,
+      "records": 212,
       "groups": 10,
-      "institutions": 85,
+      "institutions": 90,
       "journals": 102,
       "groupField": "direction",
       "groupLabel": "Therapeutic areas"
@@ -58,26 +58,26 @@
       "groupLabel": "Organ groups"
     },
     "all": {
-      "records": 701,
+      "records": 702,
       "groups": 11,
-      "institutions": 187,
+      "institutions": 192,
       "journals": 231,
       "groupField": "speciesGroups",
       "groupLabel": "Species / model groups"
     }
   },
-  "publicRecords": 701,
+  "publicRecords": 702,
   "collectionTotals": {
-    "entries": 1074,
+    "entries": 1076,
     "collections": {
       "transplant": 65,
-      "human": 211,
+      "human": 212,
       "veterinary": 304,
       "oxygen": 248,
-      "related": 246
+      "related": 247
     },
-    "distinctRecordsInFiveCollections": 692,
-    "repeatedPlacements": 382,
+    "distinctRecordsInFiveCollections": 693,
+    "repeatedPlacements": 383,
     "additionalProductRecordIds": [
       "pub-0fcfeb0c713c",
       "pub-24a6e7c41bb5",
@@ -89,12 +89,12 @@
       "pub-e31201f2d3fc",
       "pub-fa6f61740148"
     ],
-    "distinctRecordsInFullLibrary": 701
+    "distinctRecordsInFullLibrary": 702
   },
   "publicationCounter": {
     "baseline": 962,
-    "newPublications": 58,
-    "displayedTotal": 1020,
+    "newPublications": 59,
+    "displayedTotal": 1021,
     "newRecordIds": [
       "pub-doi-10-1136-inpract-27-8-399",
       "pub-feline-barfield-adamantos-2011-transfusions",
@@ -152,6 +152,7 @@
       "pub-pmid-41661051",
       "pub-pmid-41893026",
       "pub-pmid-42376265",
+      "pub-yq23-han-2026",
       "pub-zambelli-2006-babesiosis-presentation",
       "pub-zambelli-2007-babesiosis-dissertation"
     ]

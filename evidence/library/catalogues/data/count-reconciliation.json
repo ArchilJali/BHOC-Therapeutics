@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "originalSourceRows": 475,
   "originalSourceCounts": {
     "Veterinary base": 236,
@@ -8,14 +8,15 @@
   },
   "originalDistinctRecords": 334,
   "originalRepeatedOccurrences": 141,
-  "netAddedRecords": 367,
-  "publicRecords": 701,
+  "netAddedRecords": 368,
+  "publicRecords": 702,
   "catalogues": {
     "product": 208,
     "oxygen": 248,
-    "related": 246
+    "related": 247
   },
   "sourceOccurrences": {
+    "Approved scientific additions": 80,
     "Oxygen Master": 243,
     "transplant/related/data/related-evidence.json": 10,
     "transplant/Transplant-relevant-evidence.json": 5,
@@ -23,7 +24,6 @@
     "Transplant": 54,
     "Master Catalogue": 414,
     "Veterinary base": 236,
-    "Approved scientific additions": 79,
     "Veterinary curated additions": 3,
     "External oxygenation literature": 12
   },
@@ -670,7 +670,7 @@
     },
     {
       "label": "User-approved scientific additions",
-      "records": 79,
+      "records": 80,
       "recordIds": [
         "pub-doi-10-1136-inpract-27-8-399",
         "pub-dyson-singer-2007-art000522007",
@@ -749,6 +749,7 @@
         "pub-pmid-9473409",
         "pub-pmid-9756734",
         "pub-vadapalli-goldman-popel-2002",
+        "pub-yq23-han-2026",
         "pub-zambelli-2006-babesiosis-presentation",
         "pub-zambelli-2007-babesiosis-dissertation"
       ]
