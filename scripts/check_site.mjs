@@ -168,8 +168,9 @@ for(const [key,tag] of Object.entries(groups)){
   assert.equal(n,overview.collectionTotals.collections[key],key+' collection count differs from search');
   assert.ok(libraryPage.split('class="panel hub-card '+(key==='veterinary'?'vet':key)+'"')[1]?.split('</article>')[0].includes('<strong>'+n+'</strong><span>PUBLICATION RECORDS</span>'),key+' card count differs from search');
 }
-assert.equal(overview.publicationCounter.displayedTotal,overview.collectionTotals.entries);
-const entries=overview.collectionTotals.entries.toLocaleString('en-US');
+const {entryBaseline, uniqueAtBaseline, displayedTotal}=overview.publicationCounter;
+assert.equal(displayedTotal,entryBaseline + rows.length - uniqueAtBaseline,"new publications must count once across collections");
+const entries=displayedTotal.toLocaleString("en-US");
 assert.ok(libraryPage.includes('<strong data-publication-counter>'+entries+'</strong><span>Library Entries</span>'));
 assert.ok(!libraryPage.includes('Collection placements'),'remove duplicated hub subtotal');
 assert.equal(new Set(overview.publicationCounter.newRecordIds).size,overview.publicationCounter.newPublications,'new publication counter must not include repeated IDs');

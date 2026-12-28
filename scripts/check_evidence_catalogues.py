@@ -28,7 +28,10 @@ class Page(HTMLParser):
 
 audit()
 collection_stats=collection_totals()
-library_entries=f'{collection_stats["entries"]:,}'
+counter=publication_counter()
+library_entries=f'{counter["displayedTotal"]:,}'
+assert counter['displayedTotal']==1075
+assert counter['displayedTotal']-counter['entryBaseline']==len(RECORDS)-counter['uniqueAtBaseline']==1
 link_audit=json.loads((BASE/'catalogues/data/source-link-audit.json').read_text())
 assert set(link_audit['records'])=={r['id'] for r in RECORDS},'Source audit coverage mismatch'
 assert link_audit['publicRecords']==len(RECORDS),'Source audit total mismatch'
@@ -102,7 +105,7 @@ assert json.loads((BASE/'catalogues/data/count-reconciliation.json').read_text()
 assert reconciliation['originalSourceRows']==475 and reconciliation['originalDistinctRecords']==334
 assert reconciliation['netAddedRecords']==368
 home_metrics=re.search(r'<section aria-label="Evidence Library statistics">([\s\S]*?)</section>',home)[1]
-assert [int(v.replace(',','')) for v in re.findall(r'<strong\b[^>]*>([\d,]+)</strong>',home_metrics)]==[collection_stats['entries'],TOTAL['groups'],TOTAL['institutions'],TOTAL['journals']], 'Homepage statistics are stale'
+assert [int(v.replace(',','')) for v in re.findall(r'<strong\b[^>]*>([\d,]+)</strong>',home_metrics)]==[counter['displayedTotal'],TOTAL['groups'],TOTAL['institutions'],TOTAL['journals']], 'Homepage statistics are stale'
 for merged in DATA['mergedRecords']:
     old=merged['record'];target=next(r for r in RECORDS if r['id']==merged['retainedId'])
     assert old['id'] not in {r['id'] for r in RECORDS}
@@ -126,8 +129,8 @@ assert coverage['catalogues']=={k:len(VIEWS[k]) for k in ['product','oxygen','re
 
 assert collection_stats['entries']==1076
 assert platform['collectionTotals']==collection_stats
-assert platform['publicationCounter']['displayedTotal']==collection_stats['entries']
-assert platform['publicationCounter']['historicalTotal']==publication_counter()['displayedTotal']
+assert platform['publicationCounter']==counter
+assert platform['publicationCounter']['historicalTotal']==publication_counter()['historicalTotal']
 assert collection_stats['collections']=={'transplant':65,'human':212,'veterinary':304,'oxygen':248,'related':247}
 assert collection_stats['distinctRecordsInFiveCollections']==693
 assert len(collection_stats['additionalProductRecordIds'])==9
@@ -244,7 +247,7 @@ assert len(nielsen)==1 and nielsen[0]['products']==[]
 assert {k for k,v in VIEWS.items() if nielsen[0] in v}=={'all','human','oxygen','related'}
 assert 'data-catalogue="related|oxygen"' in combined
 assert (ROOT/nielsen[0]['evidenceBrief'].strip('/')/'index.html').is_file()
-assert publication_counter()['displayedTotal']==malaria_release['displayedCounter']+1+len(precision_ids)+1  # YQ23 chapter
+assert publication_counter()['historicalTotal']==malaria_release['displayedCounter']+1+len(precision_ids)+1  # YQ23 chapter
 assert len(RECORDS)==malaria_release['publicRecords']+1+len(precision_ids)+1  # YQ23 chapter
 second=Page((BASE/'science/page/2/index.html').read_text())
 assert [a['id'] for a in second.records]==[a['id'] for a in embedded.records]

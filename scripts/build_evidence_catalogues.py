@@ -71,7 +71,7 @@ def metric_html(kind, live=False):
         rows=list({r['id']:r for k in APP_LABELS for r in VIEWS[k]}.values())
         s=stats(rows)
         s['records']=sum(STATS[k]['records'] for k in APP_LABELS)
-    if kind=='all':s['records']=collection_totals()['entries']
+    if kind=='all':s['records']=publication_counter()['displayedTotal']
     labels={'records':'Library Entries' if kind=='all' else 'Publication records','groups':s['groupLabel'],'institutions':'Author institutions','journals':'Journals'}
     items=[]
     for key,label in labels.items():
