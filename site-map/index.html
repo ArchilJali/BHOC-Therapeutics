@@ -7,7 +7,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Visual site map", "url": "https://bhoctherapeutics.com/site-map/", "dateModified": "2026-12-27"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bhoctherapeutics.com/"}, {"@type": "ListItem", "position": 2, "name": "Visual site map", "item": "https://bhoctherapeutics.com/site-map/"}]}</script><script src="https://analytics.ahrefs.com/analytics.js" data-key="9SwV8W7kv8qdGkrTrb3arQ" async></script>
 <link rel="stylesheet" href="/bhoc/navigation.css?v=20260917-nav1">
 <script src="/navigation-context.js?v=20260922-brand5" defer></script>
-<link rel="stylesheet" href="/unified-shell.css?v=20261011-shell5">
+<link rel="stylesheet" href="/unified-shell.css?v=20261228-search">
 <script src="/unified-shell.js?v=20261011-shell5" defer></script>
 </head><body><main id="main"><p class="kick">BHOC Therapeutics · Navigation</p><h1>Visual site map</h1>
 <p class="intro">Follow a research topic or choose a healthcare setting. Search this map by page title, author, DOI or PMID. The full library contains 701 searchable publications.</p>
@@ -31,7 +31,7 @@ function showMatches(){
  group.hidden=!count;group.open=true;total+=count;group.querySelector('small').textContent='('+count+')';
  }
  for(const section of document.querySelectorAll('main section'))section.hidden=!section.querySelector('details:not([hidden])');
- document.getElementById('matches').textContent=total?total+' destinations':'No match here. Try a shorter term or search the full library above.';
+ document.getElementById('matches').textContent=total?total+(total===1?' destination':' destinations'):'No match here. Try a shorter term or search the full library above.';
 }
 input.addEventListener('input',showMatches);
 document.getElementById('clear').onclick=()=>{input.value='';showMatches();input.focus()};
