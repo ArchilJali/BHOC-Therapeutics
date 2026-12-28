@@ -107,6 +107,8 @@ def card(r,kind):
     attrs['search']=' '.join(search)
     attrs['scope']=r['scope'];attrs['collection']='|'.join(r['collection']);attrs['topic']='|'.join(r.get('topics',[]))
     links=[]
+    if r.get('manuscriptPdf'):
+        links.append(f'<a href="{E(r["manuscriptPdf"])}" target="_blank" rel="noopener noreferrer" type="application/pdf">Read manuscript (PDF) ↗</a>')
     checked=LINK_AUDIT[r['id']]
     source_urls=checked['publicLinks']
     for u in source_urls:
