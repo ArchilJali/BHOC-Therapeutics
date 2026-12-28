@@ -55,7 +55,7 @@
   const pages=Math.max(1,Math.ceil(matching.length/pageSize));page=Math.max(1,Math.min(page,pages));
   rows.forEach(r=>r.hidden=true);matching.slice((page-1)*pageSize,page*pageSize).forEach(r=>{r.hidden=false;holder.append(r);});
   const start=matching.length?(page-1)*pageSize+1:0,end=Math.min(page*pageSize,matching.length);
-  $('result-count').textContent=(context.dataset.view==='all'?(filtered?`${matching.length} matching publications · `:`${rows.length} publications · `):`${matching.length} of ${rows.length} publication records · `)+`Showing ${start}–${end} · Page ${page} of ${pages}`;
+  $('result-count').textContent=(context.dataset.view==='all'?(filtered?(matching.length===1?'1 matching publication · ':`${matching.length} matching publications · `):`${rows.length} publications · `):`${matching.length} of ${rows.length} publication records · `)+`Showing ${start}–${end} · Page ${page} of ${pages}`;
   $('page-label').textContent=`Page ${page} of ${pages}`;$('previous').disabled=page===1;$('next').disabled=page===pages;$('empty').hidden=matching.length>0;
   $('page-numbers').replaceChildren();$('page-numbers').closest('nav').hidden=pages===1;
   const numbered=pages<=7?Array.from({length:pages},(_,i)=>i+1):page<=4?[1,2,3,4,5,pages]:page>=pages-3?[1,pages-4,pages-3,pages-2,pages-1,pages]:[1,page-1,page,page+1,pages];
