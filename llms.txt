@@ -27,3 +27,7 @@ This site provides scientific and educational research information. BHOC develop
 - [Visual site map](https://bhoctherapeutics.com/site-map/)
 - [Research summaries](https://bhoctherapeutics.com/site-map/#studies)
 - [Search 701 publications](https://bhoctherapeutics.com/evidence/library/catalogues/)
+
+## Research authorship
+
+- [Archil Jaliashvili’s research contributions and publications](https://bhoctherapeutics.com/bhoc/#archil-jaliashvili-research)
