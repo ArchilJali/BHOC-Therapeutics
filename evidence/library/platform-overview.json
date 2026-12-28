@@ -2,7 +2,8 @@
   "publicationCounter": {
     "baseline": 962,
     "newPublications": 58,
-    "displayedTotal": 1020,
+    "historicalTotal": 1020,
+    "displayedTotal": 1074,
     "newRecordIds": [
       "pub-doi-10-1136-inpract-27-8-399",
       "pub-feline-barfield-adamantos-2011-transfusions",
@@ -105,7 +106,7 @@
     "transplant": 65
   },
   "notes": {
-    "counts": "The displayed publication counter retains the user-approved baseline and increments once per new publication. Topic catalogues are mutually exclusive; application views overlap.",
+    "counts": "Library entries count placements across the five collections. Search counts distinct record IDs. The historical total retained a fixed baseline plus new IDs.",
     "institutions": "Indexed author affiliations, not endorsements or confirmed study locations."
   }
 }
