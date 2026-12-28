@@ -71,13 +71,14 @@ def metric_html(kind, live=False):
         rows=list({r['id']:r for k in APP_LABELS for r in VIEWS[k]}.values())
         s=stats(rows)
         s['records']=sum(STATS[k]['records'] for k in APP_LABELS)
-    if kind=='all':s['records']=publication_counter()['displayedTotal']
-    labels={'records':'Library entries' if kind=='all' else 'Publication records','groups':s['groupLabel'],'institutions':'Author institutions','journals':'Journals'}
+    if kind=='all':s['records']=collection_totals()['entries']
+    labels={'records':'Library Entries' if kind=='all' else 'Publication records','groups':s['groupLabel'],'institutions':'Author institutions','journals':'Journals'}
     items=[]
     for key,label in labels.items():
         metric='publicationCounter' if kind=='all' and key=='records' else key
         attrs=(f' data-metric="{metric}"' if live else '')+(' data-publication-counter' if metric=='publicationCounter' else '')
-        items.append(f'<div><strong{attrs}>{s[key]}</strong><span>{label}</span></div>')
+        value=f'{s[key]:,}' if metric=='publicationCounter' else s[key]
+        items.append(f'<div><strong{attrs}>{value}</strong><span>{label}</span></div>')
     return '<div class="evidence-metrics"'+(' id="evidence-metrics" aria-label="Collection total and search statistics"' if live else '')+'>'+''.join(items)+'</div>'
 
 def collection_summary():

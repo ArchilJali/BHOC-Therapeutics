@@ -37,3 +37,7 @@ This site provides scientific and educational research information. BHOC develop
 - [Organ transplantation and perfusion](https://bhoctherapeutics.com/evidence/library/transplant/Transplant-index.html)
 - [Oxygen diffusion and microcirculation](https://bhoctherapeutics.com/evidence/library/catalogues/oxygen.html)
 - [Related scientific literature](https://bhoctherapeutics.com/evidence/library/catalogues/related.html)
+
+## Research authorship
+
+- [Archil Jaliashvili’s research contributions and publications](https://bhoctherapeutics.com/bhoc/#archil-jaliashvili-research)
