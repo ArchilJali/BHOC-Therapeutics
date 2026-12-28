@@ -27,6 +27,8 @@ class Page(HTMLParser):
             self.template_depth -= 1
 
 audit()
+collection_stats=collection_totals()
+library_entries=f'{collection_stats["entries"]:,}'
 link_audit=json.loads((BASE/'catalogues/data/source-link-audit.json').read_text())
 assert set(link_audit['records'])=={r['id'] for r in RECORDS},'Source audit coverage mismatch'
 assert link_audit['publicRecords']==len(RECORDS),'Source audit total mismatch'
@@ -41,7 +43,7 @@ for kind,rows in VIEWS.items():
     assert len(page.ids)==len(set(page.ids)),kind+' duplicate HTML IDs'
     for metric in ['records','groups','institutions','journals']:
         if kind=='all' and metric=='records':
-            assert f'data-metric="publicationCounter" data-publication-counter>{publication_counter()["displayedTotal"]}</strong>' in source
+            assert f'data-metric="publicationCounter" data-publication-counter>{library_entries}</strong>' in source, 'Combined catalogue Library Entries count mismatch'
         else:
             assert f'data-metric="{metric}">{st[metric]}</strong>' in source,kind+' metric mismatch '+metric
     assert 'incomplete imported fragments' not in source and 'data-status="fragment"' not in source,kind+' internal import text exposed'
@@ -93,13 +95,14 @@ assert STATS['all']==TOTAL and len(VIEWS['all'])==len(RECORDS)
 assert 'id="combined-applications" hidden' in combined,'Application shortcuts must start hidden in the combined search'
 for kind in ['product','oxygen','related']:
     assert f'data-catalogue-filter="{kind}"' in combined,'Combined catalogue switch missing'
-assert home.count('id="all-publications-entry"')==1 and 'Search all publications together' in home
+assert home.count('id="all-publications-entry"')==1
+assert re.search(r'id="all-publications-entry"[^>]*>\s*<a href="/evidence/library/catalogues/#q">Search all publications\b',home), 'Library search entry missing'
 reconciliation=count_reconciliation()
 assert json.loads((BASE/'catalogues/data/count-reconciliation.json').read_text())==reconciliation
 assert reconciliation['originalSourceRows']==475 and reconciliation['originalDistinctRecords']==334
 assert reconciliation['netAddedRecords']==367
 home_metrics=re.search(r'<section aria-label="Evidence Library statistics">([\s\S]*?)</section>',home)[1]
-assert [int(v) for v in re.findall(r'<strong\b[^>]*>(\d+)</strong>',home_metrics)]==[len(RECORDS),TOTAL['groups'],TOTAL['institutions'],TOTAL['journals']], 'Homepage statistics are stale'
+assert [int(v.replace(',','')) for v in re.findall(r'<strong\b[^>]*>([\d,]+)</strong>',home_metrics)]==[collection_stats['entries'],TOTAL['groups'],TOTAL['institutions'],TOTAL['journals']], 'Homepage statistics are stale'
 for merged in DATA['mergedRecords']:
     old=merged['record'];target=next(r for r in RECORDS if r['id']==merged['retainedId'])
     assert old['id'] not in {r['id'] for r in RECORDS}
@@ -121,16 +124,17 @@ assert coverage['sourceOccurrences']==sum(len(r['provenance']) for r in ALL_RECO
 assert coverage['retainedRecordsIncludingFragments']==len(ALL_RECORDS)
 assert coverage['catalogues']=={k:len(VIEWS[k]) for k in ['product','oxygen','related']}
 
-collection_stats=collection_totals()
 assert collection_stats['entries']==1074
+assert platform['collectionTotals']==collection_stats
+assert platform['publicationCounter']['displayedTotal']==collection_stats['entries']
+assert platform['publicationCounter']['historicalTotal']==publication_counter()['displayedTotal']
 assert collection_stats['collections']=={'transplant':65,'human':211,'veterinary':304,'oxygen':248,'related':246}
 assert collection_stats['distinctRecordsInFiveCollections']==692
 assert len(collection_stats['additionalProductRecordIds'])==9
 assert collection_stats['distinctRecordsInFullLibrary']==len(RECORDS)
 for source in [home,combined]:
-    assert 'data-publication-counter>1020</strong>' in source
-    assert f'>{len(RECORDS)}</strong><span>Searchable publications</span>' in source
-    assert 'Library entries' in source
+    assert f'data-publication-counter>{library_entries}</strong><span>Library Entries</span>' in source, 'Published Library Entries counter mismatch'
+    assert '<span>Searchable publications</span>' not in source, 'Duplicate publication metric is visible'
     assert 'Distinct publications' not in source
     for kind in COLLECTIONS:
         assert 'data-collection-link="'+kind+'"' in source
@@ -161,7 +165,7 @@ assert '/news/knowledge-updates/#oxyglobin-literature-20261030-details' in oxy_p
 assert '<strong>208</strong><span>Publication records</span>' in oxy_page
 assert len([r for r in RECORDS if r['doi']=='10.1111/j.1939-1676.2003.tb02423.x'])==1
 assert any(r['pmid']=='12683610' for r in VIEWS['veterinary']) and any(r['pmid']=='12683610' for r in VIEWS['oxygen'])
-print(f'PASS: displayed counter {publication_counter()["displayedTotal"]}; {len(RECORDS)} distinct publications; all previous record identities retained.')
+print(f'PASS: {library_entries} library entries and {len(RECORDS)} distinct publications. All previous record identities retained.')
 
 selection=read('catalogues/data/oxygen-transport-review-20261014.json')
 assert selection['requestedPublications']==30 and selection['newPublications']==27 and selection['alreadyPublished']==3
