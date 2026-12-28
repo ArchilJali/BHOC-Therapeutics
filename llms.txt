@@ -27,3 +27,13 @@ This site provides scientific and educational research information. BHOC develop
 - [Visual site map](https://bhoctherapeutics.com/site-map/)
 - [Research summaries](https://bhoctherapeutics.com/site-map/#studies)
 - [Search 701 publications](https://bhoctherapeutics.com/evidence/library/catalogues/)
+
+## Research by topic
+
+- [Emergency care and prehospital transfusion](https://bhoctherapeutics.com/evidence/library/clinical/prehospital-ems.html)
+- [Blood group systems and transfusion compatibility](https://bhoctherapeutics.com/evidence/library/real-world-evidence/blood-groups-history/)
+- [Nitric oxide scavenging and HBOCs](https://bhoctherapeutics.com/evidence/library/science/nitric-oxide-scavenging-hboc-vasoconstriction.html)
+- [Veterinary evidence and case records](https://bhoctherapeutics.com/evidence/library/veterinary/Vet-index.html)
+- [Organ transplantation and perfusion](https://bhoctherapeutics.com/evidence/library/transplant/Transplant-index.html)
+- [Oxygen diffusion and microcirculation](https://bhoctherapeutics.com/evidence/library/catalogues/oxygen.html)
+- [Related scientific literature](https://bhoctherapeutics.com/evidence/library/catalogues/related.html)
