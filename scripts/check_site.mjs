@@ -159,10 +159,22 @@ const repositoryText=htmlFiles.map(read).join('\n');
 const overview=JSON.parse(read('evidence/library/platform-overview.json'));
 const evidenceLanding=read('evidence/index.html');
 assert.equal(overview.collectionTotals.entries,Object.values(overview.collectionTotals.collections).reduce((sum,count)=>sum+count,0),'collection total must equal its five published counts');
-assert.equal(overview.publicationCounter.displayedTotal,overview.publicationCounter.baseline+overview.publicationCounter.newPublications,'displayed counter must add each new publication once');
+const libraryPage=read('evidence/library/index.html');
+const rows=[...read('evidence/library/catalogues/index.html').matchAll(/<article class="publication" [^>]+>/g)].map(m=>m[0]);
+const groups={veterinary:'Veterinary',transplant:'Transplant',human:'Human Use',related:'related',oxygen:'oxygen'};
+for(const [key,tag] of Object.entries(groups)){
+  const field=['related','oxygen'].includes(key)?'catalogue':'application';
+  const n=rows.filter(row=>row.split('data-'+field+'="')[1].split('"')[0].split('|').includes(tag)).length;
+  assert.equal(n,overview.collectionTotals.collections[key],key+' collection count differs from search');
+  assert.ok(libraryPage.split('class="panel hub-card '+(key==='veterinary'?'vet':key)+'"')[1]?.split('</article>')[0].includes('<strong>'+n+'</strong><span>PUBLICATION RECORDS</span>'),key+' card count differs from search');
+}
+assert.equal(overview.publicationCounter.displayedTotal,overview.collectionTotals.entries);
+const entries=overview.collectionTotals.entries.toLocaleString('en-US');
+assert.ok(libraryPage.includes('<strong data-publication-counter>'+entries+'</strong><span>Library Entries</span>'));
+assert.ok(!libraryPage.includes('Collection placements'),'remove duplicated hub subtotal');
 assert.equal(new Set(overview.publicationCounter.newRecordIds).size,overview.publicationCounter.newPublications,'new publication counter must not include repeated IDs');
-assert.ok(evidenceLanding.includes(`<strong>${overview.publicationCounter.displayedTotal}</strong><span>library entries</span>`),'library counter must match platform-overview.json');
-assert.ok(read('evidence/library/catalogues/index.html').includes(`data-metric="publicationCounter" data-publication-counter>${overview.publicationCounter.displayedTotal}</strong><span>Library entries</span>`),'displayed library counter must match platform-overview.json');
+assert.ok(evidenceLanding.includes(`<strong>${entries}</strong><span>Library Entries</span>`),'library counter must match platform-overview.json');
+assert.ok(read('evidence/library/catalogues/index.html').includes(`data-metric="publicationCounter" data-publication-counter>${entries}</strong><span>Library Entries</span>`),'displayed library counter must match platform-overview.json');
 assert.ok(evidenceLanding.includes(`<strong>${overview.indexedAuthorInstitutions}</strong><span>author institutions</span>`),'institution count must match platform-overview.json');
 assert.ok(!read('bhoc/index.html').includes('Archil Jaliashvili Oxyglobin'),'unapproved product association in meta keywords');
 assert.ok(!read('bhoc/index.html').includes('Archil Jaliashvili Hemopure'),'unapproved product association in meta keywords');
