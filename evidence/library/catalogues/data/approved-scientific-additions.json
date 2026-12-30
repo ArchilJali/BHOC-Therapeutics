@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "approval": "User-approved literature additions. Existing approval and source-review fields are retained per publication; the Oxyglobin literature batch was approved for incorporation on 30 October 2026.",
   "records": [
     {
@@ -2815,6 +2815,71 @@
       ],
       "catalogueSummary": "Han and colleagues describe a Phase I study in 43 healthy volunteers (NCT03802292) and a Phase Ib/IIa study in five patients with critical limb ischemia (NCT04792008). Three received YQ23 and two received placebo. The authors report exploratory changes in limb perfusion and tissue oxygenation at one month. The study was too small to establish efficacy. Its relevance to diabetic foot ulcers (DFU) is indirect. Ulcer healing was not assessed.",
       "book": "Blood Substitutes and Oxygen Biotherapeutics"
+    },
+    {
+      "title": "Long term survival of sheep following massive blood replacement with a new blood substitute",
+      "year": "1987",
+      "authors": "Vlahakes GJ, Jacobs EE, Austen WG",
+      "journal": "Circulation",
+      "doi": "",
+      "pmid": "",
+      "citation": "Vlahakes GJ, Jacobs EE, Austen WG. Long term survival of sheep following massive blood replacement with a new blood substitute. Circulation. 1987;76(4 Part 2):IV50.",
+      "product": "",
+      "keywords": "sheep, bovine hemoglobin, exchange transfusion, OvineArchive",
+      "directions": [
+        "Veterinary"
+      ],
+      "institutions": [],
+      "species": [
+        "Ovine"
+      ],
+      "evidence": "Bibliographic record",
+      "urls": [
+        "https://eurekamag.com/research/028/648/028648954.php"
+      ],
+      "notes": [],
+      "originalVerification": "Secondary index only",
+      "sourceReview": "Bibliographic record only. Circulation 76(4 Part 2), IV50. The original page has not been reviewed.",
+      "catalogue": "related",
+      "classificationBasis": "Ovine research, specific commercial formulation not established",
+      "id": "pub-circulation-1987-iv50",
+      "verification": "Indexed citation",
+      "recordType": "Bibliographic record",
+      "clinicalContext": "Bibliographic record only. Circulation 76(4 Part 2), IV50. The original page has not been reviewed."
+    },
+    {
+      "title": "Efficacy of a new blood substitute based on ultra-pure polymerized bovine hemoglobulin. A preliminary report.",
+      "year": "1989",
+      "authors": "Vlahakes GJ, Lee R, Jacobs EE, Austen WG",
+      "journal": "European Journal of Cardio-Thoracic Surgery",
+      "doi": "10.1016/1010-7940(89)90034-1",
+      "pmid": "2624806",
+      "citation": "Vlahakes GJ, Lee R, Jacobs EE, Austen WG. Efficacy of a new blood substitute based on ultra-pure polymerized bovine hemoglobulin. A preliminary report. European Journal of Cardio-Thoracic Surgery. 1989;3(4):353–354.",
+      "product": "",
+      "keywords": "sheep, bovine hemoglobin, exchange transfusion, OvineArchive",
+      "directions": [
+        "Veterinary"
+      ],
+      "institutions": [
+        "Massachusetts General Hospital"
+      ],
+      "species": [
+        "Ovine"
+      ],
+      "evidence": "Preliminary report",
+      "urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/2624806/",
+        "https://doi.org/10.1016/1010-7940(89)90034-1"
+      ],
+      "notes": [],
+      "originalVerification": "PubMed metadata",
+      "sourceReview": "Preliminary report on polymerized bovine hemoglobin in sheep. Indexed in PubMed as PMID 2624806.",
+      "catalogue": "related",
+      "classificationBasis": "Ovine research, specific commercial formulation not established",
+      "id": "pub-pmid-2624806",
+      "verification": "Indexed citation",
+      "recordType": "Bibliographic record",
+      "clinicalContext": "Preliminary report on polymerized bovine hemoglobin in sheep. Indexed in PubMed as PMID 2624806."
     }
   ]
 }

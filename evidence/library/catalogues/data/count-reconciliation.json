@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28",
+  "checked": "2026-12-30",
   "originalSourceRows": 475,
   "originalSourceCounts": {
     "Veterinary base": 236,
@@ -8,15 +8,15 @@
   },
   "originalDistinctRecords": 334,
   "originalRepeatedOccurrences": 141,
-  "netAddedRecords": 368,
-  "publicRecords": 702,
+  "netAddedRecords": 370,
+  "publicRecords": 704,
   "catalogues": {
     "product": 208,
     "oxygen": 248,
-    "related": 247
+    "related": 249
   },
   "sourceOccurrences": {
-    "Approved scientific additions": 80,
+    "Approved scientific additions": 82,
     "Oxygen Master": 243,
     "transplant/related/data/related-evidence.json": 10,
     "transplant/Transplant-relevant-evidence.json": 5,
@@ -670,8 +670,9 @@
     },
     {
       "label": "User-approved scientific additions",
-      "records": 80,
+      "records": 82,
       "recordIds": [
+        "pub-circulation-1987-iv50",
         "pub-doi-10-1136-inpract-27-8-399",
         "pub-dyson-singer-2007-art000522007",
         "pub-dyson-singer-2009-013400915772",
@@ -718,6 +719,7 @@
         "pub-pmid-23016811",
         "pub-pmid-24612155",
         "pub-pmid-24773100",
+        "pub-pmid-2624806",
         "pub-pmid-2673661",
         "pub-pmid-27471729",
         "pub-pmid-28404245",

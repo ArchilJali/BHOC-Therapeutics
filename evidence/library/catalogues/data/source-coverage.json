@@ -51,8 +51,8 @@
     },
     {
       "source": "Approved scientific additions",
-      "rows": 80,
-      "retainedRows": 80,
+      "rows": 82,
+      "retainedRows": 82,
       "missingRows": 0
     },
     {
@@ -80,17 +80,17 @@
       "missingRows": 0
     }
   ],
-  "sourceOccurrences": 1242,
-  "retainedRecordsIncludingFragments": 750,
+  "sourceOccurrences": 1244,
+  "retainedRecordsIncludingFragments": 752,
   "repeatedSourceOccurrences": 492,
   "incompleteSourceFragments": 48,
-  "publicRecords": 702,
+  "publicRecords": 704,
   "catalogues": {
     "oxygen": 248,
-    "related": 247,
+    "related": 249,
     "product": 208
   },
   "missingSourceRows": 0,
-  "calculation": "1241 source occurrences - 492 repeated occurrences - 48 incomplete fragments = 701 public records",
+  "calculation": "1244 source occurrences - 492 repeated occurrences - 48 incomplete fragments = 704 public records",
   "note": "This verifies coverage of the supplied files. It does not claim that this collection contains every publication in the scientific literature. The Nielsen review appears in two catalogues under one publication ID."
 }

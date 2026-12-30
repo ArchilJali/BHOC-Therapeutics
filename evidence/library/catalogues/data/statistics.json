@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "total": {
-    "records": 702,
+    "records": 704,
     "groups": 11,
     "institutions": 192,
     "journals": 231,
@@ -26,15 +26,15 @@
       "groupLabel": "Species / model groups"
     },
     "related": {
-      "records": 247,
+      "records": 249,
       "groups": 9,
       "institutions": 102,
-      "journals": 143,
+      "journals": 144,
       "groupField": "speciesGroups",
       "groupLabel": "Species / model groups"
     },
     "veterinary": {
-      "records": 304,
+      "records": 306,
       "groups": 10,
       "institutions": 168,
       "journals": 137,
@@ -58,7 +58,7 @@
       "groupLabel": "Organ groups"
     },
     "all": {
-      "records": 702,
+      "records": 704,
       "groups": 11,
       "institutions": 192,
       "journals": 231,
@@ -66,18 +66,18 @@
       "groupLabel": "Species / model groups"
     }
   },
-  "publicRecords": 702,
+  "publicRecords": 704,
   "collectionTotals": {
-    "entries": 1076,
+    "entries": 1080,
     "collections": {
       "transplant": 65,
       "human": 212,
-      "veterinary": 304,
+      "veterinary": 306,
       "oxygen": 248,
-      "related": 247
+      "related": 249
     },
-    "distinctRecordsInFiveCollections": 693,
-    "repeatedPlacements": 383,
+    "distinctRecordsInFiveCollections": 695,
+    "repeatedPlacements": 385,
     "additionalProductRecordIds": [
       "pub-0fcfeb0c713c",
       "pub-24a6e7c41bb5",
@@ -89,16 +89,17 @@
       "pub-e31201f2d3fc",
       "pub-fa6f61740148"
     ],
-    "distinctRecordsInFullLibrary": 702
+    "distinctRecordsInFullLibrary": 704
   },
   "publicationCounter": {
     "baseline": 962,
-    "newPublications": 59,
-    "historicalTotal": 1021,
+    "newPublications": 61,
+    "historicalTotal": 1023,
     "entryBaseline": 1074,
     "uniqueAtBaseline": 701,
-    "displayedTotal": 1075,
+    "displayedTotal": 1077,
     "newRecordIds": [
+      "pub-circulation-1987-iv50",
       "pub-doi-10-1136-inpract-27-8-399",
       "pub-feline-barfield-adamantos-2011-transfusions",
       "pub-feline-crystal-1999-no-matching-donor",
@@ -131,6 +132,7 @@
       "pub-pmid-23263574",
       "pub-pmid-24612155",
       "pub-pmid-24773100",
+      "pub-pmid-2624806",
       "pub-pmid-27471729",
       "pub-pmid-28404245",
       "pub-pmid-28800876",

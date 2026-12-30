@@ -1,8 +1,8 @@
 {
   "checked": "2026-12-27",
   "scope": "All public catalogue source links. PubMed and DOI identifiers matched to source titles; other destinations checked by HTTP response and page title. Metadata validation does not guarantee unrestricted publisher full-text access.",
-  "publicRecords": 702,
-  "uniqueUrlsChecked": 1034,
+  "publicRecords": 704,
+  "uniqueUrlsChecked": 1037,
   "states": {
     "matched": 992,
     "access-limited": 10,
@@ -11,7 +11,8 @@
     "collection-doi-removed": 1,
     "unverified-document-removed": 1,
     "matched-original-title": 1,
-    "matched-indexed-primary-metadata": 25
+    "matched-indexed-primary-metadata": 27,
+    "matched-secondary-index": 1
   },
   "records": {
     "pub-cd13a0e8b8c2": {
@@ -11281,6 +11282,39 @@
           "method": "Crossref DOI, chapter title and author list",
           "sourceTitle": "YQ23: A New Hemoglobin-Based Oxygen Carrier in Critical Limb Ischemia: The Phase I/II Trials",
           "checked": "2026-12-28"
+        }
+      ]
+    },
+    "pub-circulation-1987-iv50": {
+      "publicLinks": [
+        "https://eurekamag.com/research/028/648/028648954.php"
+      ],
+      "checks": [
+        {
+          "url": "https://eurekamag.com/research/028/648/028648954.php",
+          "state": "matched-secondary-index",
+          "checked": "2026-12-30",
+          "title": "Long term survival of sheep following massive blood replacement with a new blood substitute"
+        }
+      ]
+    },
+    "pub-pmid-2624806": {
+      "publicLinks": [
+        "https://pubmed.ncbi.nlm.nih.gov/2624806/",
+        "https://doi.org/10.1016/1010-7940(89)90034-1"
+      ],
+      "checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2624806/",
+          "state": "matched-indexed-primary-metadata",
+          "checked": "2026-12-30",
+          "title": "Efficacy of a new blood substitute based on ultra-pure polymerized bovine hemoglobulin. A preliminary report."
+        },
+        {
+          "url": "https://doi.org/10.1016/1010-7940(89)90034-1",
+          "state": "matched-indexed-primary-metadata",
+          "checked": "2026-12-30",
+          "title": "Efficacy of a new blood substitute based on ultra-pure polymerized bovine hemoglobulin. A preliminary report."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "records": [
     {
       "title": "YQ23: A New Hemoglobin-Based Oxygen Carrier in Critical Limb Ischemia: The Phase I/II Trials",
@@ -27536,6 +27536,50 @@
       "recordType": "Bibliographic record"
     },
     {
+      "title": "Efficacy of a new blood substitute based on ultra-pure polymerized bovine hemoglobulin. A preliminary report.",
+      "year": "1989",
+      "authors": "Vlahakes GJ, Lee R, Jacobs EE, Austen WG",
+      "journal": "European Journal of Cardio-Thoracic Surgery",
+      "doi": "10.1016/1010-7940(89)90034-1",
+      "pmid": "2624806",
+      "citation": "Vlahakes GJ, Lee R, Jacobs EE, Austen WG. Efficacy of a new blood substitute based on ultra-pure polymerized bovine hemoglobulin. A preliminary report. European Journal of Cardio-Thoracic Surgery. 1989;3(4):353–354.",
+      "product": "",
+      "keywords": "sheep, bovine hemoglobin, exchange transfusion, OvineArchive",
+      "directions": [
+        "Veterinary"
+      ],
+      "institutions": [
+        "Massachusetts General Hospital"
+      ],
+      "species": [
+        "Ovine"
+      ],
+      "evidence": "Preliminary report",
+      "urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/2624806/",
+        "https://doi.org/10.1016/1010-7940(89)90034-1"
+      ],
+      "notes": [],
+      "provenance": [
+        {
+          "source": "Approved scientific additions",
+          "row": "pub-pmid-2624806",
+          "title": "Efficacy of a new blood substitute based on ultra-pure polymerized bovine hemoglobulin. A preliminary report.",
+          "year": "1989",
+          "doi": "10.1016/1010-7940(89)90034-1",
+          "pmid": "2624806"
+        }
+      ],
+      "originalVerification": "PubMed metadata",
+      "sourceReview": "Preliminary report on polymerized bovine hemoglobin in sheep. Indexed in PubMed as PMID 2624806.",
+      "catalogue": "related",
+      "classificationBasis": "Ovine research, specific commercial formulation not established",
+      "id": "pub-pmid-2624806",
+      "verification": "Indexed citation",
+      "recordType": "Bibliographic record",
+      "clinicalContext": "Preliminary report on polymerized bovine hemoglobin in sheep. Indexed in PubMed as PMID 2624806."
+    },
+    {
       "title": "Nitric oxide release accounts for the biological activity of endothelium-derived relaxing factor",
       "year": "1987",
       "authors": "",
@@ -27573,6 +27617,47 @@
       "id": "pub-63db8e11e370",
       "verification": "Source identifier supplied",
       "recordType": "Bibliographic record"
+    },
+    {
+      "title": "Long term survival of sheep following massive blood replacement with a new blood substitute",
+      "year": "1987",
+      "authors": "Vlahakes GJ, Jacobs EE, Austen WG",
+      "journal": "Circulation",
+      "doi": "",
+      "pmid": "",
+      "citation": "Vlahakes GJ, Jacobs EE, Austen WG. Long term survival of sheep following massive blood replacement with a new blood substitute. Circulation. 1987;76(4 Part 2):IV50.",
+      "product": "",
+      "keywords": "sheep, bovine hemoglobin, exchange transfusion, OvineArchive",
+      "directions": [
+        "Veterinary"
+      ],
+      "institutions": [],
+      "species": [
+        "Ovine"
+      ],
+      "evidence": "Bibliographic record",
+      "urls": [
+        "https://eurekamag.com/research/028/648/028648954.php"
+      ],
+      "notes": [],
+      "provenance": [
+        {
+          "source": "Approved scientific additions",
+          "row": "pub-circulation-1987-iv50",
+          "title": "Long term survival of sheep following massive blood replacement with a new blood substitute",
+          "year": "1987",
+          "doi": "",
+          "pmid": ""
+        }
+      ],
+      "originalVerification": "Secondary index only",
+      "sourceReview": "Bibliographic record only. Circulation 76(4 Part 2), IV50. The original page has not been reviewed.",
+      "catalogue": "related",
+      "classificationBasis": "Ovine research, specific commercial formulation not established",
+      "id": "pub-circulation-1987-iv50",
+      "verification": "Indexed citation",
+      "recordType": "Bibliographic record",
+      "clinicalContext": "Bibliographic record only. Circulation 76(4 Part 2), IV50. The original page has not been reviewed."
     },
     {
       "title": "A model of microvascular oxygen transport in sickle cell disease",

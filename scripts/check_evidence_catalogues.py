@@ -30,8 +30,8 @@ audit()
 collection_stats=collection_totals()
 counter=publication_counter()
 library_entries=f'{counter["displayedTotal"]:,}'
-assert counter['displayedTotal']==1075
-assert counter['displayedTotal']-counter['entryBaseline']==len(RECORDS)-counter['uniqueAtBaseline']==1
+assert counter['displayedTotal']==1077
+assert counter['displayedTotal']-counter['entryBaseline']==len(RECORDS)-counter['uniqueAtBaseline']==3
 link_audit=json.loads((BASE/'catalogues/data/source-link-audit.json').read_text())
 assert set(link_audit['records'])=={r['id'] for r in RECORDS},'Source audit coverage mismatch'
 assert link_audit['publicRecords']==len(RECORDS),'Source audit total mismatch'
@@ -103,7 +103,7 @@ assert re.search(r'id="all-publications-entry"[^>]*>\s*<a href="/evidence/librar
 reconciliation=count_reconciliation()
 assert json.loads((BASE/'catalogues/data/count-reconciliation.json').read_text())==reconciliation
 assert reconciliation['originalSourceRows']==475 and reconciliation['originalDistinctRecords']==334
-assert reconciliation['netAddedRecords']==368
+assert reconciliation['netAddedRecords']==370
 home_metrics=re.search(r'<section aria-label="Evidence Library statistics">([\s\S]*?)</section>',home)[1]
 assert [int(v.replace(',','')) for v in re.findall(r'<strong\b[^>]*>([\d,]+)</strong>',home_metrics)]==[counter['displayedTotal'],TOTAL['groups'],TOTAL['institutions'],TOTAL['journals']], 'Homepage statistics are stale'
 for merged in DATA['mergedRecords']:
@@ -118,7 +118,7 @@ for merged in DATA['mergedRecords']:
 assert home.index('class="regulatory-strip"')<home.index('id="evidence-hubs"')<home.index('id="scientific-catalogues"')
 assert json.loads((ROOT/'site-release.json').read_text())==json.loads((BASE/'version.json').read_text()),'Release counter mismatch'
 print('PASS: Science and Related expose the same collection; application hubs stay together; release counters agree.')
-print('PASS: all 475 legacy source rows map to 334 distinct records; 368 net additions; all original source occurrences retained.')
+print('PASS: all 475 legacy source rows map to 334 distinct records; 370 net additions; all original source occurrences retained.')
 print('PASS: one public catalogue source; no duplicate IDs, DOI or PMID; all 243 Oxygen Master source rows retained in the source archive.')
 
 coverage=json.loads((BASE/'catalogues/data/source-coverage.json').read_text())
@@ -127,12 +127,12 @@ assert coverage['sourceOccurrences']==sum(len(r['provenance']) for r in ALL_RECO
 assert coverage['retainedRecordsIncludingFragments']==len(ALL_RECORDS)
 assert coverage['catalogues']=={k:len(VIEWS[k]) for k in ['product','oxygen','related']}
 
-assert collection_stats['entries']==1076
+assert collection_stats['entries']==1080
 assert platform['collectionTotals']==collection_stats
 assert platform['publicationCounter']==counter
 assert platform['publicationCounter']['historicalTotal']==publication_counter()['historicalTotal']
-assert collection_stats['collections']=={'transplant':65,'human':212,'veterinary':304,'oxygen':248,'related':247}
-assert collection_stats['distinctRecordsInFiveCollections']==693
+assert collection_stats['collections']=={'transplant':65,'human':212,'veterinary':306,'oxygen':248,'related':249}
+assert collection_stats['distinctRecordsInFiveCollections']==695
 assert len(collection_stats['additionalProductRecordIds'])==9
 assert collection_stats['distinctRecordsInFullLibrary']==len(RECORDS)
 for source in [home,combined]:
@@ -142,7 +142,7 @@ for source in [home,combined]:
     for kind in COLLECTIONS:
         assert 'data-collection-link="'+kind+'"' in source
 assert "{name: 'Evidence', href: '/evidence/library/catalogues/', path: '/evidence/'}" in (ROOT/'unified-shell.js').read_text()
-assert publication_counter()['baseline']==962 and publication_counter()['newPublications']==59
+assert publication_counter()['baseline']==962 and publication_counter()['newPublications']==61
 oxy_release=read('catalogues/data/oxyglobin-literature-review-20261030.json')
 oxy_ids={r['id'] for r in oxy_release['records']}
 assert len(oxy_ids)==23 and oxy_release['newByCatalogue']=={'product':12,'related':11}
@@ -154,9 +154,9 @@ precision_ids=set(precision_ids)
 assert precision_ids <= {r['id'] for r in VIEWS['human']}
 assert len(precision_ids)==12 and precision_ids <= {r['id'] for r in VIEWS['related']}
 assert all(r['pmid'] and r['doi'] and len(link_audit['records'][r['id']]['publicLinks'])==2 for r in RECORDS if r['id'] in precision_ids)
-assert set(publication_counter()['newRecordIds'])=={'pub-pmid-12683610','pub-pmid-1111380','pub-pmid-3740627','pub-pmid-19430240','pub-pmid-24612155','pub-muir-oc99-2014','pub-pmid-19816963','pub-pmid-33872358','pub-pmid-39407836','pub-pmid-42376265'}|oxy_ids|{'pub-doi-10-1136-inpract-27-8-399'}|set(['pub-feline-maldonado-moreno-2023-pima', 'pub-feline-barfield-adamantos-2011-transfusions', 'pub-feline-rebel-2002-cerebral-ischaemia', 'pub-feline-rebel-2003-cerebrovascular-response', 'pub-feline-taylor-2021-isfm-guidelines', 'pub-feline-crystal-1999-no-matching-donor', 'pub-feline-nolte-1999-acetaminophen'])|malaria_ids|{'pub-pmid-28800876'}|precision_ids|{'pub-yq23-han-2026'}
+assert set(publication_counter()['newRecordIds'])=={'pub-pmid-12683610','pub-pmid-1111380','pub-pmid-3740627','pub-pmid-19430240','pub-pmid-24612155','pub-muir-oc99-2014','pub-pmid-19816963','pub-pmid-33872358','pub-pmid-39407836','pub-pmid-42376265'}|oxy_ids|{'pub-doi-10-1136-inpract-27-8-399'}|set(['pub-feline-maldonado-moreno-2023-pima', 'pub-feline-barfield-adamantos-2011-transfusions', 'pub-feline-rebel-2002-cerebral-ischaemia', 'pub-feline-rebel-2003-cerebrovascular-response', 'pub-feline-taylor-2021-isfm-guidelines', 'pub-feline-crystal-1999-no-matching-donor', 'pub-feline-nolte-1999-acetaminophen'])|malaria_ids|{'pub-pmid-28800876'}|precision_ids|{'pub-yq23-han-2026','pub-circulation-1987-iv50','pub-pmid-2624806'}
 assert oxy_ids <= {r['id'] for r in RECORDS}
-assert len(ALL_RECORDS)==750 and len(RECORDS)==702
+assert len(ALL_RECORDS)==752 and len(RECORDS)==704
 assert all(r['provenance'][0]['source']=='Approved scientific additions' for r in RECORDS if r['id'] in oxy_ids)
 assert all(not r['evidence'].startswith('Human clinical') for r in VIEWS['human'] if r['id'] in oxy_ids)
 oxy_page=(BASE/'veterinary/Vet-03-publication-BHOC-Oxyglobin.html').read_text()
@@ -247,11 +247,13 @@ assert len(nielsen)==1 and nielsen[0]['products']==[]
 assert {k for k,v in VIEWS.items() if nielsen[0] in v}=={'all','human','oxygen','related'}
 assert 'data-catalogue="related|oxygen"' in combined
 assert (ROOT/nielsen[0]['evidenceBrief'].strip('/')/'index.html').is_file()
-assert publication_counter()['historicalTotal']==malaria_release['displayedCounter']+1+len(precision_ids)+1  # YQ23 chapter
-assert len(RECORDS)==malaria_release['publicRecords']+1+len(precision_ids)+1  # YQ23 chapter
+assert publication_counter()['historicalTotal']==malaria_release['displayedCounter']+1+len(precision_ids)+1+2  # YQ23 chapter and two sheep records
+assert len(RECORDS)==malaria_release['publicRecords']+1+len(precision_ids)+1+2  # YQ23 chapter and two sheep records
 second=Page((BASE/'science/page/2/index.html').read_text())
 assert [a['id'] for a in second.records]==[a['id'] for a in embedded.records]
 
 yq23, = [r for r in VIEWS['human'] if r['doi']=='10.1007/978-3-032-22656-3_30']
 assert yq23 in VIEWS['related'] and 'Diabetic Foot & Wound Healing' in yq23['direction']
 assert 'Bing-Lou Wong' in yq23['authors'] and 'Ulcer healing was not assessed' in yq23['catalogueSummary']
+
+assert {r['year'] for r in VIEWS['veterinary'] if 'Vlahakes' in r['authors'] and 'Ovine (Sheep)' in r['speciesGroups']} >= {'1987','1989','1990','1995'}
