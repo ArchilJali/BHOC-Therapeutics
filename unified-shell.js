@@ -6,7 +6,7 @@
 
   const HOME = 'https://bhoctherapeutics.com/';
   const LIBRARY = '/evidence/library/';
-  const releaseSummary = 'First published 20 Aug 2026 · 111 updates · Last updated 30 Dec 2026 · Version 26.12.30.1';
+  const releaseSummary = 'First published 20 Aug 2026 · 112 updates · Last updated 30 Dec 2026 · Version 26.12.30.2';
   const routes = [
     {name: 'BHOC', href: '/bhoc/', path: '/bhoc/'},
     {name: 'Science', href: '/science/', path: '/science/'},
