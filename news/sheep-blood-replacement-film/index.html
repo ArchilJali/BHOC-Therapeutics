@@ -1,0 +1,64 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<title>Blood Replacement in Sheep | Original BHOC Archive Film</title>
+<meta name="description" content="Watch the complete digitized film of an exchange transfusion in a sheep and follow the original chart of hematocrit and oxygen delivery.">
+<link rel="canonical" href="https://bhoctherapeutics.com/news/sheep-blood-replacement-film/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="BHOC Therapeutics">
+<meta name="twitter:image" content="https://bhoctherapeutics.com/news/sheep-blood-replacement-film/sheep.jpg">
+<meta property="og:title" content="Survival of Sheep Following Massive Blood Replacement With a New Blood Substitute">
+<meta property="og:description" content="Watch the complete digitized film of an exchange transfusion in a sheep and follow the original chart of hematocrit and oxygen delivery.">
+<meta property="og:url" content="https://bhoctherapeutics.com/news/sheep-blood-replacement-film/">
+<meta property="og:image" content="https://bhoctherapeutics.com/news/sheep-blood-replacement-film/sheep.jpg">
+<meta property="og:image:alt" content="A dark-faced sheep beside a metal mesh panel in the original research film.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Survival of Sheep Following Massive Blood Replacement With a New Blood Substitute","description":"Watch the complete digitized film of an exchange transfusion in a sheep and follow the original chart of hematocrit and oxygen delivery.","thumbnailUrl":"https://bhoctherapeutics.com/news/sheep-blood-replacement-film/sheep.jpg","uploadDate":"2026-12-30","duration":"PT4M16S","url":"https://bhoctherapeutics.com/news/sheep-blood-replacement-film/","inLanguage":"en","publisher":{"@type":"Organization","name":"BHOC Therapeutics"}}</script>
+{% include head-custom.html %}
+<link rel="stylesheet" href="/homepage.css?v=202609057">
+<link rel="stylesheet" href="/unified-shell.css?v=20261011-shell5">
+<script src="/unified-shell.js?v=20261011-shell5" defer></script>
+<style>
+.film{width:min(92%,880px);margin:42px auto 80px;color:#123146;font:18px/1.6 system-ui,sans-serif}.film h1{font-size:clamp(30px,4.3vw,49px);line-height:1.09;letter-spacing:-.035em;margin:16px 0}.film a{color:#006459;text-decoration:underline}.film video{width:100%;height:auto;background:#112738;display:block;border-radius:12px}.film small,.film figcaption{font-size:15px;color:#406074}.film figure{margin:22px 0}.film h2{font-size:26px;line-height:1.2}.film section{border-top:1px solid #c6d9d8;margin-top:28px}.film li{margin:12px 0}.film button{background:#006459;color:white;padding:10px 18px;font:inherit;border:0;border-radius:6px;cursor:pointer}
+</style></head>
+<body class="home-page news-page">
+<header class="home-header"><div class="home-wrap home-nav"><a class="home-logo" href="/" aria-label="BHOC Therapeutics home"><span><b>BH<span class="logo-o">O</span>C</b><small>THERAPEUTICS</small></span></a><nav class="home-links" id="home-nav" aria-label="Primary navigation"><a href="/science/">Science</a><a href="/technology/">Technology</a><a href="/applications/">Applications</a><a href="/evidence/library/catalogues/">Evidence</a><a href="https://bhoctherapeutics.com/evidence/library/concepts-hypotheses/" target="_blank" rel="noopener noreferrer">Concepts &amp; Hypotheses ↗</a><a href="/news/" aria-current="page">News</a><a href="/#company">Company</a><a href="/partners/">Investors &amp; Partners</a><a href="/contact/">Contact</a></nav><button class="home-menu" type="button" aria-label="Open navigation" aria-controls="home-nav" aria-expanded="false">☰</button></div></header>
+<main class="film">
+<small><a href="/news/">BHOC News</a> &nbsp; / &nbsp; Film archive &nbsp; · &nbsp; 30 December 2026</small>
+<h1>Survival of Sheep Following Massive Blood Replacement With a New Blood Substitute</h1>
+<p>What happened to oxygen delivery as hematocrit fell? At 1:54 the film starts plotting the two measurements. Watch the green diamonds as the blue squares move down.</p>
+<figure><video id="film" controls playsinline preload="metadata" width="1024" height="576" aria-label="Survival of Sheep Following Massive Blood Replacement With a New Blood Substitute" poster="sheep.jpg"></video>
+<figcaption>Original film and sound · 4 min 16 sec · Contains footage of an animal research procedure. The recording date is unknown.</figcaption></figure>
+<p><button id="start">Load full film · 24.9 MB</button> <span id="note" role="status"></span> <a id="save" hidden download="BHOC-Sheep-Archive.mp4">Download original MP4</a></p>
+<noscript>Enable JavaScript to load the original film.</noscript>
+<section><h2>Reading the original graph</h2>
+<p>At first, both measurements fall. Later, hematocrit continues to decline while oxygen delivery begins to recover. At the final measurement, oxygen delivery remains below its starting value. The red circles track bovine hemoglobin.</p>
+<p>The film documents an animal experiment. Its original commentary reflects the period in which it was made. It cannot establish safety or efficacy in people.</p></section>
+<section><h2>Four related records in the BHOC library</h2>
+<p>The dates below belong to the publications. We have not established which experiment appears in this film.</p>
+<ul><li><b>1987</b> · Long-term survival in sheep. The library holds a citation only.</li><li><b>1989</b> · Preliminary report on polymerized bovine hemoglobin.</li><li><b>1990</b> · Hemodynamics and oxygen transport during massive blood replacement.</li><li><b>1995</b> · Limitations of hemoglobin-based oxygen-carrying solutions.</li></ul>
+<a href="https://bhoctherapeutics.com/evidence/library/veterinary/Vet-search.html?species=Ovine+%28Sheep%29&amp;author=Vlahakes">Read the four research records</a></section></main>
+<script>
+const player=document.getElementById('film'),btn=document.getElementById('start'),note=document.getElementById('note'),saveFilm=document.getElementById('save');
+async function loadFilm(){
+ if(btn.disabled)return;
+ btn.disabled=true;
+ note.textContent='Loading the original film…';
+ try{
+ const parts=await Promise.all([0,1,2].map(async i=>{const r=await fetch('archive-'+i+'.bin');if(!r.ok)throw Error();return r.arrayBuffer()}));
+ const file=new Blob(parts,{type:'video/mp4'});
+ if(file.size!==24909519)throw Error();
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
+ if(hash!=='2d9854db43ffb1e61dc2b8d00e43e1e4d2d6b8d1ad1a57ce4f4971e52a79215c')throw Error();
+ player.src=saveFilm.href=URL.createObjectURL(file);
+ btn.hidden=true;saveFilm.hidden=false;note.textContent='';
+ player.play().catch(()=>{note.textContent='Press play to watch. '});
+ }catch(e){btn.disabled=false;note.textContent='Unable to load the film. Please try again.'}
+}
+btn.onclick=loadFilm;
+player.addEventListener('click',()=>{if(!player.src)loadFilm()});
+</script></body></html>
